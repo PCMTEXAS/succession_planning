@@ -335,166 +335,281 @@ a.plain{text-decoration:none;color:inherit}
 
 const COLORS = ['#0E2A5E','#1A6FC4','#F5821F','#16A34A','#7C3AED','#DC2626','#D97706','#0891B2','#BE185D'];
 
+// ── DigitalChalk / PCM Texas Users ──────────────────────────
 const USERS = {
-  patrick: { name:'Patrick', full:'Patrick Schulte', role:'executive', title:'CEO', dept:'Executive', email:'patrick@digitalchalk.com', color:'#0E2A5E' },
-  aaron:   { name:'Aaron',   full:'Aaron Torres',   role:'manager',   title:'Chief Revenue Officer', dept:'Sales', email:'aaron@digitalchalk.com', color:'#1A6FC4' },
-  rich:    { name:'Rich',    full:'Rich Williams',  role:'manager',   title:'Regional VP, Sales', dept:'Sales', email:'rich@digitalchalk.com', color:'#7C3AED' },
-  derian:  { name:'Derian',  full:'Derian Brown',   role:'manager',   title:'Director of Marketing', dept:'Marketing', email:'derian@digitalchalk.com', color:'#0891B2' },
-  jane:    { name:'Jane',    full:'Jane Smith',     role:'employee',  title:'Account Executive', dept:'Sales', email:'jane@digitalchalk.com', color:'#16A34A' },
-  john:    { name:'John',    full:'John Davis',     role:'employee',  title:'Account Executive', dept:'Sales', email:'john@digitalchalk.com', color:'#DC2626' },
-  mark:    { name:'Mark',    full:'Mark Johnson',   role:'employee',  title:'Sr. Account Executive', dept:'Sales', email:'mark@digitalchalk.com', color:'#D97706' },
-  sarah:   { name:'Sarah',   full:'Sarah Chen',     role:'manager',   title:'VP of Product', dept:'Product', email:'sarah@digitalchalk.com', color:'#BE185D' },
-  mike:    { name:'Mike',    full:'Mike Rodriguez', role:'manager',   title:'VP of Engineering', dept:'Engineering', email:'mike@digitalchalk.com', color:'#F5821F' },
-  lisa:    { name:'Lisa',    full:'Lisa Park',      role:'employee',  title:'Director, Customer Success', dept:'Customer Success', email:'lisa@digitalchalk.com', color:'#16A34A' },
+  // DigitalChalk Executive & Commercial Team
+  patrick:   { name:'Patrick',   full:'Patrick Schulte',   role:'executive', title:'CEO',                           dept:'Executive',       email:'patrick@digitalchalk.com',   color:'#0E2A5E', team:'dc' },
+  aaron:     { name:'Aaron',     full:'Aaron Torres',      role:'manager',   title:'Chief Revenue Officer',         dept:'Sales',           email:'aaron@digitalchalk.com',     color:'#1A6FC4', team:'dc' },
+  rich:      { name:'Rich',      full:'Rich Williams',     role:'manager',   title:'Regional VP, Sales',            dept:'Sales',           email:'rich@digitalchalk.com',      color:'#7C3AED', team:'dc' },
+  derian:    { name:'Derian',    full:'Derian Brown',      role:'manager',   title:'Director of Marketing',         dept:'Marketing',       email:'derian@digitalchalk.com',    color:'#0891B2', team:'dc' },
+  jane:      { name:'Jane',      full:'Jane Smith',        role:'employee',  title:'Account Executive',             dept:'Sales',           email:'jane@digitalchalk.com',      color:'#16A34A', team:'dc' },
+  john:      { name:'John',      full:'John Davis',        role:'employee',  title:'Account Executive',             dept:'Sales',           email:'john@digitalchalk.com',      color:'#DC2626', team:'dc' },
+  mark:      { name:'Mark',      full:'Mark Johnson',      role:'employee',  title:'Sr. Account Executive',         dept:'Sales',           email:'mark@digitalchalk.com',      color:'#D97706', team:'dc' },
+  sarah:     { name:'Sarah',     full:'Sarah Chen',        role:'manager',   title:'VP of Product',                 dept:'Product',         email:'sarah@digitalchalk.com',     color:'#BE185D', team:'dc' },
+  mike:      { name:'Mike',      full:'Mike Rodriguez',    role:'manager',   title:'VP of Engineering',             dept:'Engineering',     email:'mike@digitalchalk.com',      color:'#F5821F', team:'dc' },
+  lisa:      { name:'Lisa',      full:'Lisa Park',         role:'employee',  title:'Director, Customer Success',    dept:'Customer Success',email:'lisa@digitalchalk.com',      color:'#16A34A', team:'dc' },
+  // EHS / Incident Portal Team
+  angela:    { name:'Angela',    full:'Angela Brown',      role:'manager',   title:'HSE Manager',                   dept:'EHS',             email:'angela.brown@company.com',   color:'#065F46', team:'ehs' },
+  msantos:   { name:'Michael',   full:'Michael Santos',    role:'manager',   title:'HSE Coordinator',               dept:'EHS',             email:'michael.santos@company.com', color:'#1E40AF', team:'ehs' },
+  rthompson: { name:'Robert',    full:'Robert Thompson',   role:'employee',  title:'Safety Officer',                dept:'EHS',             email:'robert.thompson@company.com',color:'#92400E', team:'ehs' },
+  jwilliams: { name:'Jennifer',  full:'Jennifer Williams', role:'employee',  title:'Safety Officer',                dept:'EHS',             email:'jennifer.williams@company.com',color:'#BE185D',team:'ehs' },
+  pgarcia:   { name:'Patricia',  full:'Patricia Garcia',   role:'employee',  title:'HSE Coordinator',               dept:'EHS',             email:'patricia.garcia@company.com',color:'#5B21B6', team:'ehs' },
+  trodriguez:{ name:'Tony',      full:'Tony Rodriguez',    role:'manager',   title:'Maintenance Supervisor',        dept:'Maintenance',     email:'tony.rodriguez@company.com', color:'#B45309', team:'ehs' },
+  kdavis:    { name:'Karen',     full:'Karen Davis',       role:'manager',   title:'Logistics & HR Manager',        dept:'Operations',      email:'karen.davis@company.com',    color:'#047857', team:'ehs' },
+  jmartinez: { name:'John M.',   full:'John Martinez',     role:'manager',   title:'Operations Supervisor',         dept:'Operations',      email:'john.martinez@company.com',  color:'#1D4ED8', team:'ehs' },
+  sthompson: { name:'Sarah T.',  full:'Sarah Thompson',    role:'manager',   title:'Operations Supervisor',         dept:'Operations',      email:'sarah.thompson@company.com', color:'#9D174D', team:'ehs' },
+  mchen:     { name:'Mike C.',   full:'Mike Chen',         role:'manager',   title:'Maintenance Supervisor',        dept:'Maintenance',     email:'mike.chen@company.com',      color:'#7C3AED', team:'ehs' },
+  bnguyen:   { name:'Brian',     full:'Brian Nguyen',      role:'employee',  title:'Shift Supervisor',              dept:'Operations',      email:'brian.nguyen@company.com',   color:'#0E7490', team:'ehs' },
+  // ── Incident App Employees (incident-angular seed) ──
+  mrivera:   { name:'Marcus',   full:'Marcus Rivera',     role:'employee',  title:'Maintenance Technician',        dept:'Maintenance',     email:'marcus.rivera@company.com',  color:'#B45309', team:'ehs', empId:'EMP-047', hireDate:'2021-04-12', site:'Deer Park',     supervisorId:'trodriguez' },
+  jpark:     { name:'Jessica',  full:'Jessica Park',      role:'employee',  title:'Logistics Coordinator',         dept:'Logistics',       email:'jessica.park@company.com',   color:'#0E7490', team:'ehs', empId:'EMP-031', hireDate:'2019-08-20', site:'Baytown',       supervisorId:'kdavis' },
+  avasquez:  { name:'Antonio',  full:'Antonio Vasquez',   role:'employee',  title:'Operator II',                   dept:'Operations',      email:'antonio.vasquez@company.com',color:'#7C3AED', team:'ehs', empId:'EMP-089', hireDate:'2018-02-14', site:'Texas City',    supervisorId:'jmartinez' },
+  cmendez:   { name:'Carlos',   full:'Carlos Mendez',     role:'employee',  title:'Pipefitter',                    dept:'Maintenance',     email:'carlos.mendez@company.com',  color:'#DC2626', team:'ehs', empId:'EMP-072', hireDate:'2020-06-10', site:'Pasadena',      supervisorId:'mchen' },
+  wkim:      { name:'William',  full:'William Kim',       role:'employee',  title:'Operator I',                    dept:'Operations',      email:'william.kim@company.com',    color:'#16A34A', team:'ehs', empId:'EMP-028', hireDate:'2022-11-05', site:'Freeport',      supervisorId:'angela' },
+  sokafor:   { name:'Sandra',   full:'Sandra Okafor',     role:'employee',  title:'Operator I',                    dept:'Operations',      email:'sandra.okafor@company.com',  color:'#BE185D', team:'ehs', empId:'EMP-113', hireDate:'2023-03-18', site:'Port Arthur',   supervisorId:'kdavis' },
+  dtorres:   { name:'David',    full:'David Torres',      role:'employee',  title:'Operator II',                   dept:'Operations',      email:'david.torres@company.com',   color:'#1D4ED8', team:'ehs', empId:'EMP-061', hireDate:'2017-07-30', site:'Deer Park',     supervisorId:'jmartinez' },
+  pcruz:     { name:'Patricia', full:'Patricia Cruz',     role:'employee',  title:'Control Room Operator',         dept:'Operations',      email:'patricia.cruz@company.com',  color:'#059669', team:'ehs', empId:'EMP-095', hireDate:'2016-01-08', site:'Texas City',    supervisorId:'mchen' },
+  lpark:     { name:'Linda',    full:'Linda Park',        role:'employee',  title:'HR Coordinator',                dept:'Administration',  email:'linda.park@company.com',     color:'#9D174D', team:'ehs', empId:'EMP-140', hireDate:'2020-09-14', site:'Corporate HQ',  supervisorId:'kdavis' },
+  mkowalski: { name:'Maria',    full:'Maria Kowalski',    role:'employee',  title:'Lab Technician',                dept:'QA/QC',           email:'maria.kowalski@company.com', color:'#0891B2', team:'ehs', empId:'EMP-078', hireDate:'2019-03-22', site:'Freeport',      supervisorId:'angela' },
+  jhernandez:{ name:'Joseph',   full:'Joseph Hernandez',  role:'employee',  title:'Maintenance Technician',        dept:'Maintenance',     email:'joseph.hernandez@company.com',color:'#D97706', team:'ehs', empId:'EMP-104', hireDate:'2021-11-01', site:'La Porte',     supervisorId:'trodriguez' },
+  bnguyen2:  { name:'Barbara',  full:'Barbara Nguyen',    role:'employee',  title:'Logistics Coordinator',         dept:'Logistics',       email:'barbara.nguyen@company.com', color:'#6366F1', team:'ehs', empId:'EMP-019', hireDate:'2017-04-25', site:'Pasadena',      supervisorId:'kdavis' },
+  rtaylor:   { name:'Richard',  full:'Richard Taylor',    role:'employee',  title:'Operator I',                    dept:'Operations',      email:'richard.taylor@company.com', color:'#F59E0B', team:'ehs', empId:'EMP-067', hireDate:'2020-10-15', site:'Port Arthur',   supervisorId:'jmartinez' },
+  tjackson:  { name:'Thomas',   full:'Thomas Jackson',    role:'employee',  title:'Operator II',                   dept:'Operations',      email:'thomas.jackson@company.com', color:'#EF4444', team:'ehs', empId:'EMP-038', hireDate:'2018-06-20', site:'Baytown',       supervisorId:'sthompson' },
+  cmoore:    { name:'Carlos M.',full:'Carlos Moore',      role:'employee',  title:'Operator II',                   dept:'Operations',      email:'carlos.moore@company.com',   color:'#8B5CF6', team:'ehs', empId:'EMP-126', hireDate:'2016-05-10', site:'Freeport',      supervisorId:'angela' },
 };
 
 const CRITICAL_ROLES = [
-  { id:'r1', title:'Chief Executive Officer', dept:'Executive', criticality:'critical', incumbentId:'patrick', retirementRisk:'low' },
-  { id:'r2', title:'Chief Revenue Officer', dept:'Sales', criticality:'critical', incumbentId:'aaron', retirementRisk:'medium' },
-  { id:'r3', title:'VP of Product', dept:'Product', criticality:'high', incumbentId:'sarah', retirementRisk:'high' },
-  { id:'r4', title:'VP of Engineering', dept:'Engineering', criticality:'critical', incumbentId:'mike', retirementRisk:'medium' },
-  { id:'r5', title:'Regional VP, Sales', dept:'Sales', criticality:'high', incumbentId:'rich', retirementRisk:'low' },
-  { id:'r6', title:'Director of Marketing', dept:'Marketing', criticality:'high', incumbentId:'derian', retirementRisk:'high' },
-  { id:'r7', title:'Director, Customer Success', dept:'Customer Success', criticality:'high', incumbentId:'lisa', retirementRisk:'medium' },
+  // DigitalChalk roles
+  { id:'r1', title:'Chief Executive Officer',          dept:'Executive',    criticality:'critical', incumbentId:'patrick',   retirementRisk:'low' },
+  { id:'r2', title:'Chief Revenue Officer',            dept:'Sales',        criticality:'critical', incumbentId:'aaron',     retirementRisk:'medium' },
+  { id:'r3', title:'VP of Product',                   dept:'Product',      criticality:'high',     incumbentId:'sarah',     retirementRisk:'high' },
+  { id:'r4', title:'VP of Engineering',               dept:'Engineering',  criticality:'critical', incumbentId:'mike',      retirementRisk:'medium' },
+  { id:'r5', title:'Regional VP, Sales',              dept:'Sales',        criticality:'high',     incumbentId:'rich',      retirementRisk:'low' },
+  { id:'r6', title:'Director of Marketing',           dept:'Marketing',    criticality:'high',     incumbentId:'derian',    retirementRisk:'high' },
+  { id:'r7', title:'Director, Customer Success',      dept:'Customer Success',criticality:'high',  incumbentId:'lisa',      retirementRisk:'medium' },
+  // EHS / Industrial roles
+  { id:'r8', title:'VP of EHS & Compliance',          dept:'EHS',          criticality:'critical', incumbentId:'angela',    retirementRisk:'medium' },
+  { id:'r9', title:'Regional HSE Manager, Gulf Coast',dept:'EHS',          criticality:'critical', incumbentId:'msantos',   retirementRisk:'high' },
+  { id:'r10',title:'Site Safety Director, Deer Park', dept:'EHS',          criticality:'high',     incumbentId:'rthompson', retirementRisk:'low' },
+  { id:'r11',title:'HSE Coordinator, Texas City / Baytown',dept:'EHS',     criticality:'high',     incumbentId:'pgarcia',   retirementRisk:'medium' },
+  { id:'r12',title:'Operations Safety Lead',          dept:'Operations',   criticality:'high',     incumbentId:'jmartinez', retirementRisk:'high' },
+  // Operational supervisor roles — direct promotion targets for employee track
+  { id:'r13',title:'Maintenance Supervisor, Deer Park',         dept:'Maintenance',  criticality:'high',     incumbentId:'trodriguez', retirementRisk:'medium' },
+  { id:'r14',title:'Logistics & HR Manager',                    dept:'Operations',   criticality:'high',     incumbentId:'kdavis',     retirementRisk:'medium' },
+  { id:'r15',title:'Operations Supervisor, Baytown / La Porte', dept:'Operations',   criticality:'high',     incumbentId:'sthompson',  retirementRisk:'low' },
+  { id:'r16',title:'Maintenance Supervisor, Pasadena / Texas City',dept:'Maintenance',criticality:'high',   incumbentId:'mchen',      retirementRisk:'medium' },
 ];
 
-// performance 1-3 (low/med/high), potential 1-3
+// performance 1-3, potential 1-3
 const DEFAULT_RATINGS = {
+  // DC team
   patrick:{ perf:3, pot:3 }, aaron:{ perf:3, pot:3 }, rich:{ perf:3, pot:2 },
   derian:{ perf:2, pot:3 }, jane:{ perf:3, pot:3 }, john:{ perf:2, pot:2 },
-  mark:{ perf:3, pot:2 }, sarah:{ perf:3, pot:3 }, mike:{ perf:2, pot:3 }, lisa:{ perf:3, pot:2 }
+  mark:{ perf:3, pot:2 }, sarah:{ perf:3, pot:3 }, mike:{ perf:2, pot:3 }, lisa:{ perf:3, pot:2 },
+  // EHS team
+  angela:{ perf:3, pot:3 }, msantos:{ perf:3, pot:2 }, rthompson:{ perf:3, pot:3 },
+  jwilliams:{ perf:2, pot:3 }, pgarcia:{ perf:3, pot:2 }, trodriguez:{ perf:2, pot:2 },
+  kdavis:{ perf:3, pot:2 }, jmartinez:{ perf:3, pot:3 }, sthompson:{ perf:2, pot:3 },
+  mchen:{ perf:3, pot:2 }, bnguyen:{ perf:2, pot:3 },
+  // Incident-app employee roster
+  mrivera:   { perf:2, pot:3 }, jpark:     { perf:3, pot:2 },
+  avasquez:  { perf:2, pot:2 }, cmendez:   { perf:2, pot:3 },
+  wkim:      { perf:2, pot:2 }, sokafor:   { perf:2, pot:2 },
+  dtorres:   { perf:3, pot:2 }, pcruz:     { perf:3, pot:3 },
+  lpark:     { perf:3, pot:2 }, mkowalski: { perf:2, pot:3 },
+  jhernandez:{ perf:2, pot:2 }, bnguyen2:  { perf:3, pot:2 },
+  rtaylor:   { perf:2, pot:3 }, tjackson:  { perf:2, pot:2 },
+  cmoore:    { perf:2, pot:2 }
 };
 
 // Readiness: 'now' | '1-2y' | '3-5y'
 const DEFAULT_NOMINATIONS = [
-  { roleId:'r2', empId:'rich',   readiness:'1-2y',  strengths:'Strong relationships, proven closer', gaps:'Strategic planning, P&L experience', nominatedBy:'patrick' },
-  { roleId:'r2', empId:'mark',   readiness:'3-5y',  strengths:'Top quota attainment, technical knowledge', gaps:'Leadership experience, team management', nominatedBy:'aaron' },
-  { roleId:'r3', empId:'mike',   readiness:'1-2y',  strengths:'Deep technical background, customer empathy', gaps:'Product roadmapping, market research', nominatedBy:'sarah' },
-  { roleId:'r3', empId:'lisa',   readiness:'3-5y',  strengths:'Customer insight, process orientation', gaps:'Technical depth, roadmap experience', nominatedBy:'sarah' },
-  { roleId:'r4', empId:'derian', readiness:'3-5y',  strengths:'Digital expertise, data driven', gaps:'Engineering management, system architecture', nominatedBy:'mike' },
-  { roleId:'r5', empId:'mark',   readiness:'now',   strengths:'Team leadership experience, mentor', gaps:'Regional P&L, executive presence', nominatedBy:'aaron' },
-  { roleId:'r5', empId:'jane',   readiness:'1-2y',  strengths:'High performance, client leadership', gaps:'Budget management, cross-functional leadership', nominatedBy:'rich' },
-  { roleId:'r6', empId:'john',   readiness:'3-5y',  strengths:'Content creation, brand voice', gaps:'Budget management, strategy development', nominatedBy:'derian' },
-  { roleId:'r7', empId:'jane',   readiness:'1-2y',  strengths:'Client relationships, communication', gaps:'CS operations, team leadership', nominatedBy:'lisa' },
+  // DC nominations
+  { roleId:'r2',  empId:'rich',      readiness:'1-2y', strengths:'Strong relationships, proven closer',           gaps:'Strategic planning, P&L experience',           nominatedBy:'patrick' },
+  { roleId:'r2',  empId:'mark',      readiness:'3-5y', strengths:'Top quota attainment, technical knowledge',     gaps:'Leadership experience, team management',       nominatedBy:'aaron' },
+  { roleId:'r3',  empId:'mike',      readiness:'1-2y', strengths:'Deep technical background, customer empathy',   gaps:'Product roadmapping, market research',         nominatedBy:'sarah' },
+  { roleId:'r3',  empId:'lisa',      readiness:'3-5y', strengths:'Customer insight, process orientation',        gaps:'Technical depth, roadmap experience',          nominatedBy:'sarah' },
+  { roleId:'r4',  empId:'derian',    readiness:'3-5y', strengths:'Digital expertise, data driven',               gaps:'Engineering management, system architecture',  nominatedBy:'mike' },
+  { roleId:'r5',  empId:'mark',      readiness:'now',  strengths:'Team leadership experience, mentor',           gaps:'Regional P&L, executive presence',             nominatedBy:'aaron' },
+  { roleId:'r5',  empId:'jane',      readiness:'1-2y', strengths:'High performance, client leadership',          gaps:'Budget management, cross-functional leadership',nominatedBy:'rich' },
+  { roleId:'r6',  empId:'john',      readiness:'3-5y', strengths:'Content creation, brand voice',               gaps:'Budget management, strategy development',      nominatedBy:'derian' },
+  { roleId:'r7',  empId:'jane',      readiness:'1-2y', strengths:'Client relationships, communication',          gaps:'CS operations, team leadership',               nominatedBy:'lisa' },
+  // EHS nominations
+  { roleId:'r8',  empId:'msantos',   readiness:'1-2y', strengths:'Multi-site EHS operations, OSHA expertise, strong incident investigation record', gaps:'Executive communication, P&L management, board reporting', nominatedBy:'angela' },
+  { roleId:'r8',  empId:'rthompson', readiness:'3-5y', strengths:'Deep field safety knowledge, respected by operations teams',                       gaps:'Strategic leadership, budget management, C-suite communication', nominatedBy:'angela' },
+  { roleId:'r9',  empId:'rthompson', readiness:'now',  strengths:'10+ years Gulf Coast industrial, multi-site coordination, PSM expertise',          gaps:'Management reporting, team development',               nominatedBy:'msantos' },
+  { roleId:'r9',  empId:'jwilliams', readiness:'1-2y', strengths:'OSHA compliance track record, strong training delivery, bilingual',                gaps:'Regional scope management, contractor oversight',      nominatedBy:'msantos' },
+  { roleId:'r10', empId:'pgarcia',   readiness:'now',  strengths:'Site expert, excellent OSHA recordable management, audit-ready operations',        gaps:'Site director responsibilities, capital planning',     nominatedBy:'rthompson' },
+  { roleId:'r10', empId:'bnguyen',   readiness:'1-2y', strengths:'Operations knowledge, cross-department relationships, process improvement',        gaps:'Formal HSE training, incident command experience',     nominatedBy:'trodriguez' },
+  { roleId:'r11', empId:'jwilliams', readiness:'1-2y', strengths:'Chemical safety expertise, HazCom compliance, strong training skills',             gaps:'Multi-site coordination, contractor management',       nominatedBy:'pgarcia' },
+  { roleId:'r11', empId:'bnguyen',   readiness:'3-5y', strengths:'Operations background, safety-minded, team player',                                gaps:'OSHA 30 certification, HSE formal training, SOP development', nominatedBy:'jmartinez' },
+  { roleId:'r12', empId:'sthompson', readiness:'1-2y', strengths:'Strong operations management, safety culture advocate, multi-unit experience',     gaps:'Formal HSE credentials, LOTO/PTW program ownership',   nominatedBy:'jmartinez' },
+  { roleId:'r12', empId:'mchen',     readiness:'now',  strengths:'Maintenance safety discipline, MOC process owner, excellent field presence',       gaps:'Operations-wide safety program ownership, budget authority', nominatedBy:'jmartinez' },
+  { roleId:'r12', empId:'pcruz',     readiness:'3-5y', strengths:'PSM-certified, deep process control expertise, incident awareness, analytical mindset', gaps:'Supervisory experience, formal HSE credentials, field leadership', nominatedBy:'mchen' },
+  // Maintenance Supervisor, Deer Park (r13)
+  { roleId:'r13', empId:'mrivera',   readiness:'3-5y', strengths:'Hands-on maintenance expertise, safety-conscious, reliable Deer Park field presence', gaps:'Supervisory skills, OSHA 30 certification, leadership training',  nominatedBy:'trodriguez' },
+  { roleId:'r13', empId:'jhernandez',readiness:'3-5y', strengths:'Confined space certified, proactive tool-safety awareness, strong field performance',  gaps:'Leadership experience, project management, budget oversight',      nominatedBy:'trodriguez' },
+  { roleId:'r13', empId:'cmendez',   readiness:'1-2y', strengths:'Fall protection certified, advanced pipefitting expertise, strong procedural discipline', gaps:'Team supervision, scheduling, formal leadership training',        nominatedBy:'mchen' },
+  // Logistics & HR Manager (r14)
+  { roleId:'r14', empId:'jpark',     readiness:'3-5y', strengths:'Logistics coordination expertise, strong communication, collaborative team player',   gaps:'HR management, budget authority, cross-department leadership',    nominatedBy:'kdavis' },
+  { roleId:'r14', empId:'lpark',     readiness:'3-5y', strengths:'HR knowledge, professional communication, detail-oriented administration',           gaps:'Operations management, logistics scope, financial oversight',     nominatedBy:'kdavis' },
+  { roleId:'r14', empId:'bnguyen2',  readiness:'3-5y', strengths:'Logistics operations knowledge, multi-site awareness, reliable track record',        gaps:'HR responsibilities, supervisory experience, strategic planning',  nominatedBy:'kdavis' },
+  // Operations Supervisor, Baytown / La Porte (r15)
+  { roleId:'r15', empId:'tjackson',  readiness:'3-5y', strengths:'OSHA-trained, Baytown process knowledge, emergency response experience',             gaps:'Supervisory skills, safety program ownership, leadership training', nominatedBy:'sthompson' },
+  { roleId:'r15', empId:'avasquez',  readiness:'3-5y', strengths:'Multi-year Texas City operations, chemical-process experience, team-oriented',       gaps:'Supervisory certification, leadership development, OSHA 30',      nominatedBy:'jmartinez' },
+  { roleId:'r15', empId:'dtorres',   readiness:'1-2y', strengths:'9 years Deer Park operations, environmental-incident response, OSHA 30 certified',   gaps:'Formal supervisory experience, people management, strategic thinking', nominatedBy:'jmartinez' },
+  // Maintenance Supervisor, Pasadena / Texas City (r16)
+  { roleId:'r16', empId:'cmendez',   readiness:'1-2y', strengths:'Advanced trade skills, fall protection certified, disciplined field professional',   gaps:'People management, scheduling, budget management',               nominatedBy:'mchen' },
+  { roleId:'r16', empId:'jhernandez',readiness:'3-5y', strengths:'Maintenance technician experience at La Porte, confined-space certified, eager learner', gaps:'Team leadership, cross-site coordination, project oversight',    nominatedBy:'trodriguez' },
 ];
 
-// DigitalChalk LMS Learning Paths
+// ── LMS LEARNING PATHS ───────────────────────────────────────
+// Provider key: dc=DigitalChalk internal, cs=Click Safety, bb=Bigger Brains
 const LMS_PATHS = [
-  {
-    id:'lp1', title:'Leadership Excellence Program', skillArea:'Leadership',
-    courses:8, duration:'12 hrs', level:'Advanced',
+  // ── DigitalChalk Internal Paths ──
+  { id:'lp1',  provider:'dc', providerLabel:'DigitalChalk', title:'Leadership Excellence Program',       skillArea:'Leadership',        courses:8,  duration:'12 hrs', level:'Advanced',
     desc:'Build executive presence, strategic decision-making, and high-performance team leadership skills.',
     url:'https://www.digitalchalk.com', tags:['Leadership','Strategy','Communication'],
-    targetGaps:['Leadership experience','Strategic planning','Executive presence','Team management']
-  },
-  {
-    id:'lp2', title:'Strategic Sales Management', skillArea:'Sales Leadership',
-    courses:6, duration:'9 hrs', level:'Intermediate',
+    targetGaps:['Leadership experience','Strategic planning','Executive presence','Team management','C-suite communication'] },
+  { id:'lp2',  provider:'dc', providerLabel:'DigitalChalk', title:'Strategic Sales Management',          skillArea:'Sales Leadership',  courses:6,  duration:'9 hrs',  level:'Intermediate',
     desc:'Master pipeline management, revenue forecasting, and coaching techniques for sales leaders.',
     url:'https://www.digitalchalk.com', tags:['Sales','Forecasting','Coaching'],
-    targetGaps:['P&L experience','Team management','Budget management','Revenue leadership']
-  },
-  {
-    id:'lp3', title:'Product Management Fundamentals', skillArea:'Product',
-    courses:10, duration:'15 hrs', level:'Intermediate',
+    targetGaps:['P&L experience','Team management','Budget management','Revenue leadership'] },
+  { id:'lp3',  provider:'dc', providerLabel:'DigitalChalk', title:'Product Management Fundamentals',     skillArea:'Product',           courses:10, duration:'15 hrs', level:'Intermediate',
     desc:'Learn product roadmapping, user research, market analysis, and agile product delivery.',
     url:'https://www.digitalchalk.com', tags:['Product','Roadmap','Agile'],
-    targetGaps:['Product roadmapping','Market research','Technical depth']
-  },
-  {
-    id:'lp4', title:'Data-Driven Decision Making', skillArea:'Analytics',
-    courses:5, duration:'7 hrs', level:'Intermediate',
+    targetGaps:['Product roadmapping','Market research','Technical depth'] },
+  { id:'lp4',  provider:'dc', providerLabel:'DigitalChalk', title:'Data-Driven Decision Making',         skillArea:'Analytics',         courses:5,  duration:'7 hrs',  level:'Intermediate',
     desc:'Leverage data, dashboards, and KPI frameworks to drive business decisions with confidence.',
     url:'https://www.digitalchalk.com', tags:['Analytics','KPIs','Data'],
-    targetGaps:['Data driven','System architecture','Market research']
-  },
-  {
-    id:'lp5', title:'Executive Communication & Presence', skillArea:'Communication',
-    courses:4, duration:'6 hrs', level:'Advanced',
+    targetGaps:['Data driven','System architecture','Market research','Management reporting'] },
+  { id:'lp5',  provider:'dc', providerLabel:'DigitalChalk', title:'Executive Communication & Presence',  skillArea:'Communication',     courses:4,  duration:'6 hrs',  level:'Advanced',
     desc:'Develop board-level communication, executive presence, and high-stakes presentation skills.',
     url:'https://www.digitalchalk.com', tags:['Communication','Presentation','Executive'],
-    targetGaps:['Executive presence','Regional P&L','Strategic planning']
-  },
-  {
-    id:'lp6', title:'Change Management Essentials', skillArea:'Change Management',
-    courses:5, duration:'8 hrs', level:'Intermediate',
+    targetGaps:['Executive communication','Board reporting','Executive presence','Strategic planning'] },
+  { id:'lp6',  provider:'dc', providerLabel:'DigitalChalk', title:'Change Management Essentials',        skillArea:'Change Management', courses:5,  duration:'8 hrs',  level:'Intermediate',
     desc:'Lead organizational change with proven frameworks for adoption, resistance, and transformation.',
     url:'https://www.digitalchalk.com', tags:['Change','Leadership','Operations'],
-    targetGaps:['Cross-functional leadership','Process orientation','Strategy development']
-  },
-  {
-    id:'lp7', title:'Customer Success Leadership', skillArea:'Customer Success',
-    courses:7, duration:'10 hrs', level:'Intermediate',
+    targetGaps:['Cross-functional leadership','Process orientation','Strategy development','Safety culture advocate'] },
+  { id:'lp7',  provider:'dc', providerLabel:'DigitalChalk', title:'Customer Success Leadership',         skillArea:'Customer Success',  courses:7,  duration:'10 hrs', level:'Intermediate',
     desc:'Build world-class CS operations, retention programs, and customer health scoring systems.',
     url:'https://www.digitalchalk.com', tags:['Customer Success','Retention','NPS'],
-    targetGaps:['CS operations','Team leadership','Customer empathy']
-  },
-  {
-    id:'lp8', title:'Technical Leadership & Architecture', skillArea:'Engineering',
-    courses:9, duration:'14 hrs', level:'Advanced',
+    targetGaps:['CS operations','Team leadership','Customer empathy'] },
+  { id:'lp8',  provider:'dc', providerLabel:'DigitalChalk', title:'Technical Leadership & Architecture', skillArea:'Engineering',       courses:9,  duration:'14 hrs', level:'Advanced',
     desc:'Bridge engineering and business — systems architecture, engineering management, and technical strategy.',
     url:'https://www.digitalchalk.com', tags:['Engineering','Architecture','Leadership'],
-    targetGaps:['Engineering management','System architecture','Technical depth']
-  },
-  {
-    id:'lp9', title:'Financial Acumen for Leaders', skillArea:'Finance',
-    courses:5, duration:'7 hrs', level:'Intermediate',
+    targetGaps:['Engineering management','System architecture','Technical depth'] },
+  { id:'lp9',  provider:'dc', providerLabel:'DigitalChalk', title:'Financial Acumen for Leaders',        skillArea:'Finance',           courses:5,  duration:'7 hrs',  level:'Intermediate',
     desc:'Understand P&L, budgeting, financial modeling, and ROI analysis for non-financial leaders.',
     url:'https://www.digitalchalk.com', tags:['Finance','P&L','Budgeting'],
-    targetGaps:['P&L experience','Budget management','Regional P&L']
-  },
-  {
-    id:'lp10', title:'Digital Marketing & Brand Strategy', skillArea:'Marketing',
-    courses:8, duration:'11 hrs', level:'Intermediate',
+    targetGaps:['P&L management','Budget management','Regional P&L','Capital planning','Budget authority'] },
+  { id:'lp10', provider:'dc', providerLabel:'DigitalChalk', title:'Digital Marketing & Brand Strategy',  skillArea:'Marketing',         courses:8,  duration:'11 hrs', level:'Intermediate',
     desc:'Master demand generation, brand positioning, content strategy, and marketing analytics.',
     url:'https://www.digitalchalk.com', tags:['Marketing','Brand','Digital'],
-    targetGaps:['Strategy development','Brand voice','Digital expertise']
-  }
+    targetGaps:['Strategy development','Brand voice','Digital expertise'] },
+
+  // ── Click Safety Paths (via DigitalChalk LMS) ──
+  { id:'cs1',  provider:'cs', providerLabel:'Click Safety', title:'OSHA 30-Hour General Industry',                skillArea:'OSHA Compliance',   courses:1,  duration:'30 hrs', level:'Intermediate',
+    desc:'Comprehensive OSHA 30-hour training for supervisors and managers covering hazard recognition, OSHA standards, and regulatory compliance for general industry.',
+    url:'https://www.digitalchalk.com', tags:['OSHA','Compliance','Safety','Supervisor'],
+    targetGaps:['OSHA 30 certification','Formal HSE training','OSHA expertise','Regulatory compliance'] },
+  { id:'cs2',  provider:'cs', providerLabel:'Click Safety', title:'Process Safety Management (PSM) Fundamentals',skillArea:'Process Safety',    courses:3,  duration:'4 hrs',  level:'Advanced',
+    desc:'OSHA 1910.119 PSM essentials — highly hazardous chemicals, process hazard analysis, operating procedures, and emergency planning for petrochemical environments.',
+    url:'https://www.digitalchalk.com', tags:['PSM','Process Safety','Petrochemical','HazMat'],
+    targetGaps:['PSM expertise','Process safety','Emergency planning','Site director responsibilities'] },
+  { id:'cs3',  provider:'cs', providerLabel:'Click Safety', title:'HAZWOPER 24-Hour for All Industries',          skillArea:'HazMat Response',   courses:1,  duration:'24 hrs', level:'Advanced',
+    desc:'24-hour HAZWOPER training for workers involved in hazardous waste operations and emergency response. Covers PPE, decontamination, chemical hazards, and incident command.',
+    url:'https://www.digitalchalk.com', tags:['HAZWOPER','HazMat','Emergency Response','PPE'],
+    targetGaps:['HazMat response','Incident command experience','Chemical safety'] },
+  { id:'cs4',  provider:'cs', providerLabel:'Click Safety', title:'Health & Safety Leadership for Supervisors',   skillArea:'Safety Leadership', courses:4,  duration:'4 hrs',  level:'Advanced',
+    desc:'Equip supervisors with the skills to build and sustain a strong safety culture — toolbox talks, hazard recognition, incident reporting, and team accountability.',
+    url:'https://www.digitalchalk.com', tags:['Safety Leadership','Supervisor','Culture','Accountability'],
+    targetGaps:['Safety culture advocate','LOTO/PTW program ownership','Team development','Contractor oversight'] },
+  { id:'cs5',  provider:'cs', providerLabel:'Click Safety', title:'Confined Space Entry & Rescue',                skillArea:'Confined Space',    courses:2,  duration:'2 hrs',  level:'Intermediate',
+    desc:'Entry permits, atmospheric testing, rescue procedures, and attendant/entrant roles per OSHA 1910.146. Critical for maintenance and operations teams.',
+    url:'https://www.digitalchalk.com', tags:['Confined Space','Permit','OSHA','Rescue'],
+    targetGaps:['Confined space safety','Site safety operations','Field safety knowledge'] },
+  { id:'cs6',  provider:'cs', providerLabel:'Click Safety', title:'Chemical Hazard Communication (HazCom / GHS)', skillArea:'Chemical Safety',   courses:2,  duration:'2 hrs',  level:'Introductory',
+    desc:'OSHA HazCom standard, GHS labeling, Safety Data Sheets, chemical segregation, and employee right-to-know training. Relevant to all plant and lab personnel.',
+    url:'https://www.digitalchalk.com', tags:['HazCom','GHS','SDS','Chemical Safety'],
+    targetGaps:['Chemical safety','HazCom compliance','SOP development'] },
+  { id:'cs7',  provider:'cs', providerLabel:'Click Safety', title:'Fall Protection Competent Person',              skillArea:'Fall Protection',   courses:3,  duration:'4 hrs',  level:'Advanced',
+    desc:'Competent Person certification for fall protection — 1926.502 requirements, harness inspection, anchor points, leading edge work, and rescue planning.',
+    url:'https://www.digitalchalk.com', tags:['Fall Protection','Competent Person','Height Safety'],
+    targetGaps:['Fall protection','Competent person certification','Field safety knowledge'] },
+  { id:'cs8',  provider:'cs', providerLabel:'Click Safety', title:'Incident Investigation & Root Cause Analysis',  skillArea:'Incident Management',courses:3, duration:'3 hrs',  level:'Intermediate',
+    desc:'Structured incident investigation methodology — 5 Whys, Fishbone, FMEA, and Bow-Tie analysis. Build skills to identify true root causes and prevent recurrence.',
+    url:'https://www.digitalchalk.com', tags:['Incident Investigation','RCA','5 Whys','Fishbone'],
+    targetGaps:['Incident investigation','Root cause analysis','SOP development','HSE formal training'] },
+
+  // ── Bigger Brains Paths (via DigitalChalk LMS) ──
+  { id:'bb1',  provider:'bb', providerLabel:'Bigger Brains', title:'Leadership Essentials Series',               skillArea:'Leadership',        courses:6,  duration:'8 hrs',  level:'Intermediate',
+    desc:'Core management skills for emerging leaders — delegation, motivation, difficult conversations, performance management, and building high-trust teams.',
+    url:'https://www.digitalchalk.com', tags:['Leadership','Management','Delegation','Teams'],
+    targetGaps:['Leadership experience','Team development','Management reporting','Contractor management'] },
+  { id:'bb2',  provider:'bb', providerLabel:'Bigger Brains', title:'Microsoft 365 for Professionals',            skillArea:'Productivity',      courses:12, duration:'10 hrs', level:'Intermediate',
+    desc:'Master the full Microsoft 365 suite — Teams, SharePoint, Excel, Word, Outlook, and Power BI. Build digital productivity for modern workplace environments.',
+    url:'https://www.digitalchalk.com', tags:['Microsoft 365','Excel','Teams','Power BI'],
+    targetGaps:['Digital productivity','Reporting tools','Data analysis'] },
+  { id:'bb3',  provider:'bb', providerLabel:'Bigger Brains', title:'Business Communication Skills',               skillArea:'Communication',     courses:5,  duration:'6 hrs',  level:'Intermediate',
+    desc:'Professional writing, email etiquette, meeting facilitation, and presentation fundamentals for business professionals at every level.',
+    url:'https://www.digitalchalk.com', tags:['Communication','Writing','Presentation','Email'],
+    targetGaps:['Executive communication','Board reporting','Cross-functional leadership','Bilingual communication'] },
+  { id:'bb4',  provider:'bb', providerLabel:'Bigger Brains', title:'Project Management Fundamentals',            skillArea:'Project Management',courses:7,  duration:'9 hrs',  level:'Intermediate',
+    desc:'Plan, execute, and close projects with confidence. Covers scope, schedule, budget, risk, and stakeholder management using PMI-aligned methodology.',
+    url:'https://www.digitalchalk.com', tags:['Project Management','PMI','Planning','Risk'],
+    targetGaps:['Capital planning','Budget authority','Cross-functional leadership','Multi-site coordination'] },
+  { id:'bb5',  provider:'bb', providerLabel:'Bigger Brains', title:'Data Analysis with Excel',                   skillArea:'Analytics',         courses:8,  duration:'8 hrs',  level:'Intermediate',
+    desc:'Build dashboards, pivot tables, and analytical models in Excel. Translate operational and safety data into actionable insights and executive reporting.',
+    url:'https://www.digitalchalk.com', tags:['Excel','Data','Analytics','Dashboard'],
+    targetGaps:['Management reporting','Data analysis','KPI tracking','Reporting tools'] },
+  { id:'bb6',  provider:'bb', providerLabel:'Bigger Brains', title:'Presentation Skills for Leaders',            skillArea:'Communication',     courses:4,  duration:'5 hrs',  level:'Advanced',
+    desc:'Design and deliver compelling presentations for executives, safety committees, and regulatory agencies. Covers storytelling, visuals, and high-stakes delivery.',
+    url:'https://www.digitalchalk.com', tags:['Presentation','Communication','Storytelling'],
+    targetGaps:['Board reporting','Executive communication','Executive presence','Regulatory communication'] },
 ];
 
 // Default development goals per employee
 const DEFAULT_GOALS = {
-  jane:  [
-    { id:'g1', title:'Complete Leadership Excellence Program on DigitalChalk', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp1' },
-    { id:'g2', title:'Lead 2 cross-functional projects with direct report feedback', status:'pending', targetDate:'2026-09-30', lmsId:null },
-    { id:'g3', title:'Complete Customer Success Leadership path', status:'pending', targetDate:'2026-12-31', lmsId:'lp7' },
-  ],
-  mark:  [
-    { id:'g1', title:'Complete Strategic Sales Management on DigitalChalk', status:'completed', targetDate:'2026-03-01', lmsId:'lp2' },
-    { id:'g2', title:'Complete Financial Acumen for Leaders', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp9' },
-    { id:'g3', title:'Shadow Aaron on 3 executive sales presentations', status:'in-progress', targetDate:'2026-07-31', lmsId:null },
-  ],
-  john:  [
-    { id:'g1', title:'Complete Data-Driven Decision Making path', status:'in-progress', targetDate:'2026-05-31', lmsId:'lp4' },
-    { id:'g2', title:'Complete Digital Marketing & Brand Strategy', status:'pending', targetDate:'2026-09-30', lmsId:'lp10' },
-  ],
-  aaron: [
-    { id:'g1', title:'Complete Executive Communication & Presence', status:'completed', targetDate:'2026-02-28', lmsId:'lp5' },
-    { id:'g2', title:'Build CEO succession readiness dossier', status:'in-progress', targetDate:'2026-06-30', lmsId:null },
-  ],
-  rich:  [
-    { id:'g1', title:'Complete Financial Acumen for Leaders', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp9' },
-    { id:'g2', title:'Complete Executive Communication & Presence', status:'pending', targetDate:'2026-08-31', lmsId:'lp5' },
-  ],
-  derian:[
-    { id:'g1', title:'Complete Change Management Essentials', status:'in-progress', targetDate:'2026-05-31', lmsId:'lp6' },
-    { id:'g2', title:'Complete Technical Leadership & Architecture path', status:'pending', targetDate:'2026-10-31', lmsId:'lp8' },
-  ],
-  sarah: [
-    { id:'g1', title:'Complete Leadership Excellence Program', status:'completed', targetDate:'2026-01-31', lmsId:'lp1' },
-    { id:'g2', title:'Complete Financial Acumen for Leaders', status:'in-progress', targetDate:'2026-05-31', lmsId:'lp9' },
-  ],
-  mike:  [
-    { id:'g1', title:'Complete Product Management Fundamentals', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp3' },
-    { id:'g2', title:'Complete Leadership Excellence Program', status:'pending', targetDate:'2026-09-30', lmsId:'lp1' },
-  ],
-  lisa:  [
-    { id:'g1', title:'Complete Customer Success Leadership path', status:'completed', targetDate:'2026-02-28', lmsId:'lp7' },
-    { id:'g2', title:'Complete Leadership Excellence Program', status:'in-progress', targetDate:'2026-07-31', lmsId:'lp1' },
-  ],
-  patrick:[
-    { id:'g1', title:'Annual CEO peer group / board alignment', status:'in-progress', targetDate:'2026-12-31', lmsId:null },
-  ]
+  // DC team
+  jane:      [ { id:'g1', title:'Complete Leadership Excellence Program (DigitalChalk)', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp1' }, { id:'g2', title:'Lead 2 cross-functional projects', status:'pending', targetDate:'2026-09-30', lmsId:null }, { id:'g3', title:'Complete Customer Success Leadership', status:'pending', targetDate:'2026-12-31', lmsId:'lp7' } ],
+  mark:      [ { id:'g1', title:'Complete Strategic Sales Management (DigitalChalk)', status:'completed', targetDate:'2026-03-01', lmsId:'lp2' }, { id:'g2', title:'Complete Financial Acumen for Leaders', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp9' }, { id:'g3', title:'Shadow Aaron on 3 executive presentations', status:'in-progress', targetDate:'2026-07-31', lmsId:null } ],
+  john:      [ { id:'g1', title:'Complete Data-Driven Decision Making (DigitalChalk)', status:'in-progress', targetDate:'2026-05-31', lmsId:'lp4' }, { id:'g2', title:'Complete Digital Marketing & Brand Strategy', status:'pending', targetDate:'2026-09-30', lmsId:'lp10' } ],
+  aaron:     [ { id:'g1', title:'Complete Executive Communication & Presence', status:'completed', targetDate:'2026-02-28', lmsId:'lp5' }, { id:'g2', title:'Build CEO succession readiness dossier', status:'in-progress', targetDate:'2026-06-30', lmsId:null } ],
+  rich:      [ { id:'g1', title:'Complete Financial Acumen for Leaders (DigitalChalk)', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp9' }, { id:'g2', title:'Complete Executive Communication & Presence', status:'pending', targetDate:'2026-08-31', lmsId:'lp5' } ],
+  derian:    [ { id:'g1', title:'Complete Change Management Essentials (DigitalChalk)', status:'in-progress', targetDate:'2026-05-31', lmsId:'lp6' }, { id:'g2', title:'Complete Technical Leadership & Architecture', status:'pending', targetDate:'2026-10-31', lmsId:'lp8' } ],
+  sarah:     [ { id:'g1', title:'Complete Leadership Excellence Program', status:'completed', targetDate:'2026-01-31', lmsId:'lp1' }, { id:'g2', title:'Complete Financial Acumen for Leaders', status:'in-progress', targetDate:'2026-05-31', lmsId:'lp9' } ],
+  mike:      [ { id:'g1', title:'Complete Product Management Fundamentals', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp3' }, { id:'g2', title:'Complete Leadership Excellence Program', status:'pending', targetDate:'2026-09-30', lmsId:'lp1' } ],
+  lisa:      [ { id:'g1', title:'Complete Customer Success Leadership', status:'completed', targetDate:'2026-02-28', lmsId:'lp7' }, { id:'g2', title:'Complete Leadership Excellence Program', status:'in-progress', targetDate:'2026-07-31', lmsId:'lp1' } ],
+  patrick:   [ { id:'g1', title:'Annual CEO peer group / board alignment', status:'in-progress', targetDate:'2026-12-31', lmsId:null } ],
+  // EHS team
+  angela:    [ { id:'g1', title:'Complete Leadership Excellence Program (DigitalChalk)', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp1' }, { id:'g2', title:'Complete Executive Communication & Presence (DigitalChalk)', status:'pending', targetDate:'2026-09-30', lmsId:'lp5' }, { id:'g3', title:'Complete Financial Acumen for Leaders (DigitalChalk)', status:'pending', targetDate:'2026-12-31', lmsId:'lp9' }, { id:'g4', title:'Complete Presentation Skills for Leaders (Bigger Brains via DC)', status:'pending', targetDate:'2026-09-30', lmsId:'bb6' } ],
+  msantos:   [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)', status:'completed', targetDate:'2026-01-31', lmsId:'cs1' }, { id:'g2', title:'Complete Leadership Essentials Series (Bigger Brains via DC)', status:'in-progress', targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g3', title:'Complete Executive Communication & Presence (DigitalChalk)', status:'pending', targetDate:'2026-10-31', lmsId:'lp5' }, { id:'g4', title:'Complete Data Analysis with Excel (Bigger Brains via DC)', status:'pending', targetDate:'2026-12-31', lmsId:'bb5' } ],
+  rthompson: [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)', status:'completed', targetDate:'2025-12-31', lmsId:'cs1' }, { id:'g2', title:'Complete Process Safety Management Fundamentals (Click Safety via DC)', status:'in-progress', targetDate:'2026-06-30', lmsId:'cs2' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)', status:'in-progress', targetDate:'2026-08-31', lmsId:'bb1' }, { id:'g4', title:'Complete Financial Acumen for Leaders (DigitalChalk)', status:'pending', targetDate:'2026-12-31', lmsId:'lp9' } ],
+  jwilliams: [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)', status:'in-progress', targetDate:'2026-06-30', lmsId:'cs1' }, { id:'g2', title:'Complete Chemical Hazard Communication HazCom (Click Safety via DC)', status:'completed', targetDate:'2026-02-28', lmsId:'cs6' }, { id:'g3', title:'Complete Business Communication Skills (Bigger Brains via DC)', status:'in-progress', targetDate:'2026-07-31', lmsId:'bb3' }, { id:'g4', title:'Complete Project Management Fundamentals (Bigger Brains via DC)', status:'pending', targetDate:'2026-12-31', lmsId:'bb4' } ],
+  pgarcia:   [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)', status:'completed', targetDate:'2026-01-31', lmsId:'cs1' }, { id:'g2', title:'Complete Incident Investigation & RCA (Click Safety via DC)', status:'in-progress', targetDate:'2026-06-30', lmsId:'cs8' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)', status:'pending', targetDate:'2026-09-30', lmsId:'bb1' }, { id:'g4', title:'Complete Data Analysis with Excel (Bigger Brains via DC)', status:'pending', targetDate:'2026-12-31', lmsId:'bb5' } ],
+  trodriguez:[ { id:'g1', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'in-progress', targetDate:'2026-06-30', lmsId:'cs4' }, { id:'g2', title:'Complete Fall Protection Competent Person (Click Safety via DC)', status:'completed', targetDate:'2026-02-28', lmsId:'cs7' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)', status:'pending', targetDate:'2026-09-30', lmsId:'bb1' }, { id:'g4', title:'Complete Microsoft 365 for Professionals (Bigger Brains via DC)', status:'pending', targetDate:'2026-12-31', lmsId:'bb2' } ],
+  kdavis:    [ { id:'g1', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'completed', targetDate:'2026-01-31', lmsId:'cs4' }, { id:'g2', title:'Complete Change Management Essentials (DigitalChalk)', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp6' }, { id:'g3', title:'Complete Project Management Fundamentals (Bigger Brains via DC)', status:'in-progress', targetDate:'2026-08-31', lmsId:'bb4' }, { id:'g4', title:'Complete Financial Acumen for Leaders (DigitalChalk)', status:'pending', targetDate:'2026-12-31', lmsId:'lp9' } ],
+  jmartinez: [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)', status:'completed', targetDate:'2025-12-31', lmsId:'cs1' }, { id:'g2', title:'Complete Process Safety Management Fundamentals (Click Safety via DC)', status:'completed', targetDate:'2026-02-28', lmsId:'cs2' }, { id:'g3', title:'Complete Leadership Excellence Program (DigitalChalk)', status:'in-progress', targetDate:'2026-07-31', lmsId:'lp1' }, { id:'g4', title:'Complete Presentation Skills for Leaders (Bigger Brains via DC)', status:'pending', targetDate:'2026-10-31', lmsId:'bb6' } ],
+  sthompson: [ { id:'g1', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'in-progress', targetDate:'2026-06-30', lmsId:'cs4' }, { id:'g2', title:'Complete HAZWOPER 24-Hour (Click Safety via DC)', status:'pending', targetDate:'2026-09-30', lmsId:'cs3' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)', status:'in-progress', targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g4', title:'Complete Financial Acumen for Leaders (DigitalChalk)', status:'pending', targetDate:'2026-12-31', lmsId:'lp9' } ],
+  mchen:     [ { id:'g1', title:'Complete Fall Protection Competent Person (Click Safety via DC)', status:'completed', targetDate:'2026-01-31', lmsId:'cs7' }, { id:'g2', title:'Complete Confined Space Entry & Rescue (Click Safety via DC)', status:'completed', targetDate:'2026-02-28', lmsId:'cs5' }, { id:'g3', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'in-progress', targetDate:'2026-06-30', lmsId:'cs4' }, { id:'g4', title:'Complete Leadership Essentials Series (Bigger Brains via DC)', status:'pending', targetDate:'2026-09-30', lmsId:'bb1' } ],
+  bnguyen:   [ { id:'g1', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'in-progress', targetDate:'2026-06-30', lmsId:'cs4' }, { id:'g2', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)', status:'pending', targetDate:'2026-09-30', lmsId:'cs1' }, { id:'g3', title:'Complete Incident Investigation & RCA (Click Safety via DC)', status:'pending', targetDate:'2026-10-31', lmsId:'cs8' }, { id:'g4', title:'Complete Business Communication Skills (Bigger Brains via DC)', status:'pending', targetDate:'2026-12-31', lmsId:'bb3' } ],
+  // ── Incident-app employees — career progression via DigitalChalk LMS ──
+  mrivera:   [ { id:'g1', title:'Complete Fall Protection Competent Person (Click Safety via DC)',               status:'pending',     targetDate:'2026-06-30', lmsId:'cs7' }, { id:'g2', title:'Complete Confined Space Entry & Rescue (Click Safety via DC)',         status:'pending',     targetDate:'2026-09-30', lmsId:'cs5' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g4', title:'Complete Project Management Fundamentals (Bigger Brains via DC)',        status:'pending',     targetDate:'2026-12-31', lmsId:'bb4' } ],
+  jpark:     [ { id:'g1', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)',     status:'pending',     targetDate:'2026-06-30', lmsId:'cs4' }, { id:'g2', title:'Complete Business Communication Skills (Bigger Brains via DC)',         status:'in-progress', targetDate:'2026-07-31', lmsId:'bb3' }, { id:'g3', title:'Complete Project Management Fundamentals (Bigger Brains via DC)',        status:'pending',     targetDate:'2026-09-30', lmsId:'bb4' }, { id:'g4', title:'Complete Financial Acumen for Leaders (DigitalChalk)',                    status:'pending',     targetDate:'2026-12-31', lmsId:'lp9' } ],
+  avasquez:  [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)',                  status:'in-progress', targetDate:'2026-06-30', lmsId:'cs1' }, { id:'g2', title:'Complete Process Safety Management Fundamentals (Click Safety via DC)',  status:'pending',     targetDate:'2026-09-30', lmsId:'cs2' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g4', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'pending', targetDate:'2026-12-31', lmsId:'cs4' } ],
+  cmendez:   [ { id:'g1', title:'Complete Fall Protection Competent Person (Click Safety via DC)',               status:'completed',   targetDate:'2026-02-28', lmsId:'cs7' }, { id:'g2', title:'Complete Confined Space Entry & Rescue (Click Safety via DC)',         status:'in-progress', targetDate:'2026-06-30', lmsId:'cs5' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-08-31', lmsId:'bb1' }, { id:'g4', title:'Complete Project Management Fundamentals (Bigger Brains via DC)',        status:'pending',     targetDate:'2026-12-31', lmsId:'bb4' } ],
+  wkim:      [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)',                  status:'in-progress', targetDate:'2026-06-30', lmsId:'cs1' }, { id:'g2', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'pending',  targetDate:'2026-09-30', lmsId:'cs4' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-10-31', lmsId:'bb1' }, { id:'g4', title:'Complete Business Communication Skills (Bigger Brains via DC)',          status:'pending',     targetDate:'2026-12-31', lmsId:'bb3' } ],
+  sokafor:   [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)',                  status:'pending',     targetDate:'2026-09-30', lmsId:'cs1' }, { id:'g2', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g3', title:'Complete Project Management Fundamentals (Bigger Brains via DC)',        status:'pending',     targetDate:'2026-10-31', lmsId:'bb4' }, { id:'g4', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'pending', targetDate:'2026-12-31', lmsId:'cs4' } ],
+  dtorres:   [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)',                  status:'completed',   targetDate:'2025-12-31', lmsId:'cs1' }, { id:'g2', title:'Complete Process Safety Management Fundamentals (Click Safety via DC)',  status:'in-progress', targetDate:'2026-06-30', lmsId:'cs2' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g4', title:'Complete Data-Driven Decision Making (DigitalChalk)',                     status:'pending',     targetDate:'2026-12-31', lmsId:'lp4' } ],
+  pcruz:     [ { id:'g1', title:'Complete Process Safety Management Fundamentals (Click Safety via DC)',         status:'completed',   targetDate:'2025-12-31', lmsId:'cs2' }, { id:'g2', title:'Complete Incident Investigation & Root Cause Analysis (Click Safety via DC)', status:'in-progress', targetDate:'2026-06-30', lmsId:'cs8' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g4', title:'Complete Presentation Skills for Leaders (Bigger Brains via DC)',         status:'pending',     targetDate:'2026-12-31', lmsId:'bb6' } ],
+  lpark:     [ { id:'g1', title:'Complete Change Management Essentials (DigitalChalk)',                          status:'in-progress', targetDate:'2026-06-30', lmsId:'lp6' }, { id:'g2', title:'Complete Business Communication Skills (Bigger Brains via DC)',         status:'pending',     targetDate:'2026-07-31', lmsId:'bb3' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-09-30', lmsId:'bb1' }, { id:'g4', title:'Complete Financial Acumen for Leaders (DigitalChalk)',                    status:'pending',     targetDate:'2026-12-31', lmsId:'lp9' } ],
+  mkowalski: [ { id:'g1', title:'Complete Chemical Hazard Communication HazCom / GHS (Click Safety via DC)',     status:'completed',   targetDate:'2026-01-31', lmsId:'cs6' }, { id:'g2', title:'Complete HAZWOPER 24-Hour for All Industries (Click Safety via DC)',   status:'in-progress', targetDate:'2026-06-30', lmsId:'cs3' }, { id:'g3', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)',          status:'pending',     targetDate:'2026-09-30', lmsId:'cs1' }, { id:'g4', title:'Complete Data Analysis with Excel (Bigger Brains via DC)',               status:'pending',     targetDate:'2026-12-31', lmsId:'bb5' } ],
+  jhernandez:[ { id:'g1', title:'Complete Confined Space Entry & Rescue (Click Safety via DC)',                  status:'completed',   targetDate:'2026-02-28', lmsId:'cs5' }, { id:'g2', title:'Complete Fall Protection Competent Person (Click Safety via DC)',       status:'pending',     targetDate:'2026-06-30', lmsId:'cs7' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'in-progress', targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g4', title:'Complete Project Management Fundamentals (Bigger Brains via DC)',        status:'pending',     targetDate:'2026-12-31', lmsId:'bb4' } ],
+  bnguyen2:  [ { id:'g1', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)',     status:'pending',     targetDate:'2026-06-30', lmsId:'cs4' }, { id:'g2', title:'Complete Business Communication Skills (Bigger Brains via DC)',         status:'in-progress', targetDate:'2026-07-31', lmsId:'bb3' }, { id:'g3', title:'Complete Microsoft 365 for Professionals (Bigger Brains via DC)',        status:'pending',     targetDate:'2026-09-30', lmsId:'bb2' }, { id:'g4', title:'Complete Project Management Fundamentals (Bigger Brains via DC)',        status:'pending',     targetDate:'2026-12-31', lmsId:'bb4' } ],
+  rtaylor:   [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)',                  status:'in-progress', targetDate:'2026-06-30', lmsId:'cs1' }, { id:'g2', title:'Complete Incident Investigation & Root Cause Analysis (Click Safety via DC)', status:'pending',     targetDate:'2026-09-30', lmsId:'cs8' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-08-31', lmsId:'bb1' }, { id:'g4', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'pending', targetDate:'2026-12-31', lmsId:'cs4' } ],
+  tjackson:  [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)',                  status:'completed',   targetDate:'2025-12-31', lmsId:'cs1' }, { id:'g2', title:'Complete Health & Safety Leadership for Supervisors (Click Safety via DC)', status:'in-progress', targetDate:'2026-06-30', lmsId:'cs4' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g4', title:'Complete Presentation Skills for Leaders (Bigger Brains via DC)',         status:'pending',     targetDate:'2026-12-31', lmsId:'bb6' } ],
+  cmoore:    [ { id:'g1', title:'Complete OSHA 30-Hour General Industry (Click Safety via DC)',                  status:'in-progress', targetDate:'2026-06-30', lmsId:'cs1' }, { id:'g2', title:'Complete Chemical Hazard Communication HazCom / GHS (Click Safety via DC)', status:'completed', targetDate:'2026-01-31', lmsId:'cs6' }, { id:'g3', title:'Complete Leadership Essentials Series (Bigger Brains via DC)',           status:'pending',     targetDate:'2026-07-31', lmsId:'bb1' }, { id:'g4', title:'Complete Microsoft 365 for Professionals (Bigger Brains via DC)',        status:'pending',     targetDate:'2026-12-31', lmsId:'bb2' } ],
 };
 
 const COMPETENCIES = {
@@ -504,30 +619,81 @@ const COMPETENCIES = {
 };
 
 const DEFAULT_COMP_SCORES = {
-  patrick:{ 'Strategic Leadership':5,'Financial Acumen':5,'Communication':5,'Change Management':4,'Talent Development':4 },
-  aaron:  { 'Team Leadership':5,'Coaching & Mentoring':4,'Budget Management':4,'Cross-functional Collaboration':5,'Strategic Thinking':5 },
-  rich:   { 'Team Leadership':4,'Coaching & Mentoring':4,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':3 },
-  derian: { 'Team Leadership':3,'Coaching & Mentoring':3,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':4 },
-  jane:   { 'Job Expertise':5,'Initiative':5,'Communication':5,'Collaboration':4,'Growth Mindset':5 },
-  john:   { 'Job Expertise':3,'Initiative':3,'Communication':4,'Collaboration':4,'Growth Mindset':3 },
-  mark:   { 'Job Expertise':5,'Initiative':4,'Communication':4,'Collaboration':4,'Growth Mindset':4 },
-  sarah:  { 'Team Leadership':5,'Coaching & Mentoring':4,'Budget Management':4,'Cross-functional Collaboration':5,'Strategic Thinking':5 },
-  mike:   { 'Team Leadership':3,'Coaching & Mentoring':3,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':4 },
-  lisa:   { 'Job Expertise':5,'Initiative':4,'Communication':5,'Collaboration':5,'Growth Mindset':4 },
+  // DC team
+  patrick:  { 'Strategic Leadership':5,'Financial Acumen':5,'Communication':5,'Change Management':4,'Talent Development':4 },
+  aaron:    { 'Team Leadership':5,'Coaching & Mentoring':4,'Budget Management':4,'Cross-functional Collaboration':5,'Strategic Thinking':5 },
+  rich:     { 'Team Leadership':4,'Coaching & Mentoring':4,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':3 },
+  derian:   { 'Team Leadership':3,'Coaching & Mentoring':3,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':4 },
+  jane:     { 'Job Expertise':5,'Initiative':5,'Communication':5,'Collaboration':4,'Growth Mindset':5 },
+  john:     { 'Job Expertise':3,'Initiative':3,'Communication':4,'Collaboration':4,'Growth Mindset':3 },
+  mark:     { 'Job Expertise':5,'Initiative':4,'Communication':4,'Collaboration':4,'Growth Mindset':4 },
+  sarah:    { 'Team Leadership':5,'Coaching & Mentoring':4,'Budget Management':4,'Cross-functional Collaboration':5,'Strategic Thinking':5 },
+  mike:     { 'Team Leadership':3,'Coaching & Mentoring':3,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':4 },
+  lisa:     { 'Job Expertise':5,'Initiative':4,'Communication':5,'Collaboration':5,'Growth Mindset':4 },
+  // EHS team
+  angela:    { 'Team Leadership':5,'Coaching & Mentoring':4,'Budget Management':3,'Cross-functional Collaboration':5,'Strategic Thinking':4 },
+  msantos:   { 'Team Leadership':4,'Coaching & Mentoring':4,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':3 },
+  rthompson: { 'Job Expertise':5,'Initiative':5,'Communication':4,'Collaboration':5,'Growth Mindset':5 },
+  jwilliams: { 'Job Expertise':4,'Initiative':4,'Communication':5,'Collaboration':4,'Growth Mindset':4 },
+  pgarcia:   { 'Job Expertise':5,'Initiative':4,'Communication':4,'Collaboration':4,'Growth Mindset':4 },
+  trodriguez:{ 'Team Leadership':4,'Coaching & Mentoring':3,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':3 },
+  kdavis:    { 'Team Leadership':4,'Coaching & Mentoring':4,'Budget Management':4,'Cross-functional Collaboration':4,'Strategic Thinking':4 },
+  jmartinez: { 'Team Leadership':5,'Coaching & Mentoring':4,'Budget Management':4,'Cross-functional Collaboration':4,'Strategic Thinking':4 },
+  sthompson: { 'Team Leadership':3,'Coaching & Mentoring':3,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':4 },
+  mchen:     { 'Team Leadership':4,'Coaching & Mentoring':3,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':3 },
+  bnguyen:   { 'Job Expertise':3,'Initiative':4,'Communication':3,'Collaboration':4,'Growth Mindset':5 },
+  // Incident-app employees
+  mrivera:   { 'Job Expertise':4,'Initiative':3,'Communication':2,'Collaboration':3,'Growth Mindset':4 },
+  jpark:     { 'Job Expertise':4,'Initiative':3,'Communication':4,'Collaboration':4,'Growth Mindset':3 },
+  avasquez:  { 'Job Expertise':3,'Initiative':3,'Communication':3,'Collaboration':3,'Growth Mindset':3 },
+  cmendez:   { 'Job Expertise':4,'Initiative':4,'Communication':3,'Collaboration':3,'Growth Mindset':4 },
+  wkim:      { 'Job Expertise':3,'Initiative':2,'Communication':3,'Collaboration':3,'Growth Mindset':3 },
+  sokafor:   { 'Job Expertise':3,'Initiative':2,'Communication':3,'Collaboration':3,'Growth Mindset':3 },
+  dtorres:   { 'Job Expertise':4,'Initiative':3,'Communication':3,'Collaboration':4,'Growth Mindset':3 },
+  pcruz:     { 'Job Expertise':4,'Initiative':4,'Communication':4,'Collaboration':4,'Growth Mindset':5 },
+  lpark:     { 'Job Expertise':4,'Initiative':3,'Communication':4,'Collaboration':4,'Growth Mindset':3 },
+  mkowalski: { 'Job Expertise':4,'Initiative':3,'Communication':3,'Collaboration':3,'Growth Mindset':4 },
+  jhernandez:{ 'Job Expertise':3,'Initiative':3,'Communication':3,'Collaboration':3,'Growth Mindset':3 },
+  bnguyen2:  { 'Job Expertise':3,'Initiative':3,'Communication':3,'Collaboration':4,'Growth Mindset':3 },
+  rtaylor:   { 'Job Expertise':3,'Initiative':4,'Communication':3,'Collaboration':3,'Growth Mindset':4 },
+  tjackson:  { 'Job Expertise':4,'Initiative':3,'Communication':3,'Collaboration':3,'Growth Mindset':3 },
+  cmoore:    { 'Job Expertise':3,'Initiative':2,'Communication':3,'Collaboration':3,'Growth Mindset':3 },
 };
 
 // LMS progress per user (lmsId -> %)
 const DEFAULT_LMS_PROGRESS = {
-  jane:  { lp1:45, lp7:0 },
-  mark:  { lp2:100, lp9:60 },
-  john:  { lp4:30 },
-  aaron: { lp5:100 },
-  rich:  { lp9:55 },
-  derian:{ lp6:40 },
-  sarah: { lp1:100, lp9:70 },
-  mike:  { lp3:25 },
-  lisa:  { lp7:100, lp1:35 },
-  patrick:{}
+  // DC team
+  jane:    { lp1:45, lp7:0 }, mark:  { lp2:100, lp9:60 }, john:  { lp4:30 },
+  aaron:   { lp5:100 },        rich:  { lp9:55 },           derian:{ lp6:40 },
+  sarah:   { lp1:100, lp9:70 },mike:  { lp3:25 },           lisa:  { lp7:100, lp1:35 }, patrick:{},
+  // EHS team — Click Safety + Bigger Brains + DC paths
+  angela:    { lp1:60, lp5:0, lp9:0, bb6:0 },
+  msantos:   { cs1:100, bb1:55, lp5:0, bb5:0 },
+  rthompson: { cs1:100, cs2:40, bb1:30, lp9:0 },
+  jwilliams: { cs1:50, cs6:100, bb3:65, bb4:0 },
+  pgarcia:   { cs1:100, cs8:35, bb1:0, bb5:0 },
+  trodriguez:{ cs4:45, cs7:100, bb1:0, bb2:0 },
+  kdavis:    { cs4:100, lp6:55, bb4:70, lp9:0 },
+  jmartinez: { cs1:100, cs2:100, lp1:40, bb6:0 },
+  sthompson: { cs4:35, cs3:0, bb1:50, lp9:0 },
+  mchen:     { cs7:100, cs5:100, cs4:60, bb1:0 },
+  bnguyen:   { cs4:30, cs1:0, cs8:0, bb3:0 },
+  // Incident-app employees — LMS progress via DigitalChalk
+  mrivera:   { cs7:0,   cs5:0,   bb1:0,  bb4:0  },
+  jpark:     { cs4:0,   bb3:20,  bb4:0,  lp9:0  },
+  avasquez:  { cs1:15,  cs2:0,   bb1:0,  cs4:0  },
+  cmendez:   { cs7:100, cs5:30,  bb1:0,  bb4:0  },
+  wkim:      { cs1:10,  cs4:0,   bb1:0,  bb3:0  },
+  sokafor:   { cs1:0,   bb1:0,   bb4:0,  cs4:0  },
+  dtorres:   { cs1:100, cs2:25,  bb1:0,  lp4:0  },
+  pcruz:     { cs2:100, cs8:35,  bb1:0,  bb6:0  },
+  lpark:     { lp6:20,  bb3:0,   bb1:0,  lp9:0  },
+  mkowalski: { cs6:100, cs3:15,  cs1:0,  bb5:0  },
+  jhernandez:{ cs5:100, cs7:0,   bb1:20, bb4:0  },
+  bnguyen2:  { cs4:0,   bb3:25,  bb2:0,  bb4:0  },
+  rtaylor:   { cs1:12,  cs8:0,   bb1:0,  cs4:0  },
+  tjackson:  { cs1:100, cs4:40,  bb1:0,  bb6:0  },
+  cmoore:    { cs1:8,   cs6:100, bb1:0,  bb2:0  },
 };
 
 // ═══════════════════════════════════════════════════════════
