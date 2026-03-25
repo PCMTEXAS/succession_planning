@@ -1,0 +1,1995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PIPELINE — Succession Planning | DigitalChalk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dc-navy:#0E2A5E; --dc-blue:#1A6FC4; --dc-sky:#3B9EE8;
+  --dc-orange:#F5821F; --dc-orange-lt:#FEF0E6; --dc-orange-dk:#E07318;
+  --dc-dark:#1A202C; --dc-mid:#4A5568; --dc-muted:#718096;
+  --dc-light:#F7FAFF; --dc-bg:#EEF2F9; --dc-border:#CBD5E1;
+  --dc-border-lt:#E2E8F0; --dc-white:#FFFFFF;
+  --dc-green:#16A34A; --dc-green-lt:#DCFCE7;
+  --dc-yellow:#D97706; --dc-yellow-lt:#FEF3C7;
+  --dc-red:#DC2626; --dc-red-lt:#FEE2E2;
+  --dc-purple:#7C3AED; --dc-purple-lt:#EDE9FE;
+  --r:6px; --r-lg:10px;
+  --shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06);
+  --shadow-md:0 4px 8px rgba(0,0,0,.08),0 2px 4px rgba(0,0,0,.05);
+  --shadow-lg:0 12px 24px rgba(0,0,0,.1),0 4px 8px rgba(0,0,0,.06);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',-apple-system,sans-serif;font-size:14px;line-height:1.5;background:var(--dc-bg);color:var(--dc-dark);min-height:100vh}
+
+/* ── NAVBAR ── */
+.navbar{background:var(--dc-navy);color:#fff;padding:0 20px;height:56px;display:flex;align-items:center;position:sticky;top:0;z-index:200;box-shadow:var(--shadow-md)}
+.navbar-brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;font-weight:800;font-size:15px;letter-spacing:-.3px;white-space:nowrap}
+.brand-badge{background:var(--dc-orange);color:#fff;font-size:9px;font-weight:800;padding:2px 6px;border-radius:4px;letter-spacing:.5px}
+.navbar-sep{flex:1}
+.navbar-nav{display:flex;align-items:center;gap:2px}
+.nav-btn{background:transparent;border:none;color:rgba(255,255,255,.7);font-family:inherit;font-size:13px;font-weight:500;padding:6px 12px;border-radius:var(--r);cursor:pointer;transition:all .15s;white-space:nowrap}
+.nav-btn:hover{color:#fff;background:rgba(255,255,255,.1)}
+.nav-btn.active{color:#fff;background:rgba(255,255,255,.15)}
+.nav-divider{width:1px;height:24px;background:rgba(255,255,255,.15);margin:0 4px}
+.user-pill{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:none;color:#fff;font-family:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:20px;cursor:pointer;position:relative}
+.user-pill:hover{background:rgba(255,255,255,.18)}
+.user-avatar{width:26px;height:26px;border-radius:50%;background:var(--dc-orange);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.user-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:#fff;border:1px solid var(--dc-border);border-radius:var(--r-lg);box-shadow:var(--shadow-lg);min-width:220px;z-index:300;display:none;overflow:hidden}
+.user-dropdown.open{display:block}
+.dropdown-section{padding:6px 0;border-bottom:1px solid var(--dc-border-lt)}
+.dropdown-section:last-child{border-bottom:none}
+.dropdown-label{padding:6px 14px;font-size:11px;font-weight:700;color:var(--dc-muted);text-transform:uppercase;letter-spacing:.5px}
+.dropdown-item{display:flex;align-items:center;gap:10px;padding:8px 14px;cursor:pointer;transition:background .1s;font-size:13px;font-weight:500;color:var(--dc-dark)}
+.dropdown-item:hover{background:var(--dc-light)}
+.dropdown-item .di-avatar{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.dropdown-item .di-info{flex:1}
+.dropdown-item .di-name{font-weight:600}
+.dropdown-item .di-role{font-size:11px;color:var(--dc-muted)}
+.dropdown-item.active-user{background:var(--dc-light)}
+.dropdown-item.active-user .di-name{color:var(--dc-blue)}
+
+/* ── LAYOUT ── */
+.page{max-width:1280px;margin:0 auto;padding:24px 20px}
+.page-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:24px;flex-wrap:wrap}
+.page-title{font-size:22px;font-weight:800;color:var(--dc-navy);letter-spacing:-.3px}
+.page-subtitle{font-size:13px;color:var(--dc-muted);margin-top:2px}
+
+/* ── CARDS ── */
+.card{background:#fff;border:1px solid var(--dc-border-lt);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.card-header{padding:16px 20px;border-bottom:1px solid var(--dc-border-lt);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.card-title{font-size:14px;font-weight:700;color:var(--dc-navy)}
+.card-body{padding:20px}
+
+/* ── STAT CARDS ── */
+.stat-grid{display:grid;gap:16px;margin-bottom:24px}
+.stat-grid-4{grid-template-columns:repeat(4,1fr)}
+.stat-grid-3{grid-template-columns:repeat(3,1fr)}
+@media(max-width:900px){.stat-grid-4{grid-template-columns:repeat(2,1fr)}.stat-grid-3{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:500px){.stat-grid-4,.stat-grid-3{grid-template-columns:1fr}}
+.stat-card{background:#fff;border:1px solid var(--dc-border-lt);border-radius:var(--r-lg);padding:18px 20px;box-shadow:var(--shadow)}
+.stat-card .sc-label{font-size:12px;font-weight:600;color:var(--dc-muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px}
+.stat-card .sc-value{font-size:28px;font-weight:800;color:var(--dc-navy);letter-spacing:-.5px;line-height:1}
+.stat-card .sc-sub{font-size:12px;color:var(--dc-muted);margin-top:6px}
+.stat-card .sc-bar{height:4px;background:var(--dc-border-lt);border-radius:2px;margin-top:10px;overflow:hidden}
+.stat-card .sc-bar-fill{height:100%;border-radius:2px;transition:width .5s}
+
+/* ── GRID LAYOUT ── */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:20px}
+.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;margin-bottom:20px}
+.main-aside{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-bottom:20px}
+@media(max-width:960px){.two-col,.main-aside{grid-template-columns:1fr}.three-col{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.three-col{grid-template-columns:1fr}}
+
+/* ── BADGES ── */
+.badge{display:inline-flex;align-items:center;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:700;letter-spacing:.2px;white-space:nowrap}
+.badge-green{background:var(--dc-green-lt);color:var(--dc-green)}
+.badge-yellow{background:var(--dc-yellow-lt);color:var(--dc-yellow)}
+.badge-red{background:var(--dc-red-lt);color:var(--dc-red)}
+.badge-blue{background:#DBEAFE;color:var(--dc-blue)}
+.badge-orange{background:var(--dc-orange-lt);color:var(--dc-orange-dk)}
+.badge-purple{background:var(--dc-purple-lt);color:var(--dc-purple)}
+.badge-navy{background:#E0E7F3;color:var(--dc-navy)}
+.badge-gray{background:#F1F5F9;color:var(--dc-mid)}
+
+/* ── BUTTONS ── */
+.btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:var(--r);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .15s;text-decoration:none;white-space:nowrap}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-primary{background:var(--dc-blue);color:#fff}
+.btn-primary:hover{background:#155ba8}
+.btn-orange{background:var(--dc-orange);color:#fff}
+.btn-orange:hover{background:var(--dc-orange-dk)}
+.btn-outline{background:transparent;color:var(--dc-blue);border:1.5px solid var(--dc-blue)}
+.btn-outline:hover{background:var(--dc-blue);color:#fff}
+.btn-ghost{background:transparent;color:var(--dc-mid);border:1.5px solid var(--dc-border)}
+.btn-ghost:hover{background:var(--dc-light);color:var(--dc-navy)}
+.btn-lms{background:var(--dc-orange);color:#fff;gap:6px}
+.btn-lms:hover{background:var(--dc-orange-dk)}
+.btn-lms::before{content:"🎓";font-size:13px}
+
+/* ── TABLES ── */
+.table-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse}
+th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;color:var(--dc-muted);text-transform:uppercase;letter-spacing:.4px;border-bottom:2px solid var(--dc-border-lt);white-space:nowrap}
+td{padding:12px 14px;border-bottom:1px solid var(--dc-border-lt);font-size:13px;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:#FAFBFE}
+
+/* ── 9-BOX GRID ── */
+.nine-box-wrap{display:grid;grid-template-columns:28px 1fr;grid-template-rows:1fr 28px;gap:8px}
+.nine-box-y-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;font-weight:700;color:var(--dc-muted);text-align:center;letter-spacing:.5px;text-transform:uppercase;grid-row:1;grid-column:1}
+.nine-box-x-label{font-size:11px;font-weight:700;color:var(--dc-muted);text-align:center;letter-spacing:.5px;text-transform:uppercase;grid-row:2;grid-column:2}
+.nine-box-grid{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:6px;grid-row:1;grid-column:2;min-height:360px}
+.nb-cell{border-radius:var(--r);padding:10px;display:flex;flex-direction:column;gap:6px;position:relative;min-height:100px}
+.nb-cell-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;opacity:.8}
+.nb-cell-chips{display:flex;flex-wrap:wrap;gap:4px;flex:1;align-content:flex-start}
+.nb-chip{padding:3px 8px;border-radius:12px;font-size:11px;font-weight:600;cursor:pointer;transition:opacity .15s;white-space:nowrap}
+.nb-chip:hover{opacity:.8}
+/* 9-box colors by position (row3=high pot, row1=low pot) */
+.nb-00{background:#FEE2E2} /* low/low — underperformer */
+.nb-10{background:#FEF3C7} /* med perf / low pot */
+.nb-20{background:#FEF0E6} /* high perf / low pot */
+.nb-01{background:#FEF3C7} /* low perf / med pot */
+.nb-11{background:#F1F5F9} /* core player */
+.nb-21{background:#DBEAFE} /* high perf / med pot */
+.nb-02{background:#EDE9FE} /* low perf / high pot */
+.nb-12{background:#D1FAE5} /* med perf / high pot — future star */
+.nb-22{background:#DCFCE7} /* high perf / high pot — star */
+.nb-axis{display:flex;justify-content:space-between;font-size:10px;color:var(--dc-muted);font-weight:600;padding:0 4px;margin-top:4px}
+.nine-box-labels-x{display:grid;grid-template-columns:28px repeat(3,1fr);gap:6px;margin-top:4px}
+.nine-box-labels-y{display:grid;grid-template-rows:repeat(3,1fr);gap:6px;margin-right:4px;height:calc(360px + 12px)}
+.nb-x-lbl,.nb-y-lbl{font-size:10px;font-weight:600;color:var(--dc-muted);text-align:center;padding:2px}
+
+/* ── READINESS BAR ── */
+.readiness-bar{display:flex;gap:4px;align-items:center}
+.rb-dot{width:10px;height:10px;border-radius:50%}
+.rb-dot.filled{background:var(--dc-green)}
+.rb-dot.partial{background:var(--dc-yellow)}
+.rb-dot.empty{background:var(--dc-border)}
+.rb-label{font-size:11px;font-weight:600;margin-left:4px}
+
+/* ── PROGRESS BAR ── */
+.progress-wrap{background:var(--dc-border-lt);border-radius:4px;height:8px;overflow:hidden}
+.progress-fill{height:100%;border-radius:4px;transition:width .4s}
+
+/* ── LMS CARD ── */
+.lms-card{background:#fff;border:1.5px solid var(--dc-border-lt);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:12px;transition:box-shadow .15s}
+.lms-card:hover{box-shadow:var(--shadow-md)}
+.lms-card-header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.lms-card-title{font-size:13px;font-weight:700;color:var(--dc-navy);line-height:1.3}
+.lms-card-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.lms-card-meta span{font-size:11px;color:var(--dc-muted);display:flex;align-items:center;gap:3px}
+.lms-card-desc{font-size:12px;color:var(--dc-mid);line-height:1.5}
+.lms-card-footer{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lms-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+
+/* ── PROFILE ── */
+.emp-header{display:flex;align-items:center;gap:16px;padding:20px;background:linear-gradient(135deg,var(--dc-navy) 0%,var(--dc-blue) 100%);border-radius:var(--r-lg);margin-bottom:20px;color:#fff}
+.emp-avatar-lg{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;flex-shrink:0;border:3px solid rgba(255,255,255,.3)}
+.emp-info h2{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.emp-info p{font-size:13px;opacity:.8;margin-top:2px}
+.emp-info .emp-badges{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+
+/* ── SKILL RADAR / COMPETENCY ── */
+.competency-list{display:flex;flex-direction:column;gap:12px}
+.competency-item .ci-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:13px;font-weight:600}
+.competency-item .ci-score{font-size:13px;font-weight:700;color:var(--dc-blue)}
+
+/* ── SUCCESSION CARD ── */
+.succ-card{background:#fff;border:1.5px solid var(--dc-border-lt);border-radius:var(--r-lg);padding:16px;display:flex;flex-direction:column;gap:10px}
+.succ-card-header{display:flex;align-items:center;justify-content:space-between}
+.succ-card-role{font-size:14px;font-weight:700;color:var(--dc-navy)}
+.succ-card-dept{font-size:12px;color:var(--dc-muted)}
+.succ-nominees{display:flex;flex-direction:column;gap:8px;margin-top:4px}
+.nominee-row{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--dc-light);border-radius:var(--r)}
+.nominee-avatar{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;flex-shrink:0}
+.nominee-info{flex:1}
+.nominee-name{font-size:13px;font-weight:600;color:var(--dc-dark)}
+.nominee-title{font-size:11px;color:var(--dc-muted)}
+.nominee-actions{display:flex;gap:6px;align-items:center}
+
+/* ── RISK INDICATOR ── */
+.risk-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.risk-high{background:var(--dc-red)}
+.risk-medium{background:var(--dc-yellow)}
+.risk-low{background:var(--dc-green)}
+
+/* ── MODAL ── */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:400;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-overlay.open{display:flex}
+.modal{background:#fff;border-radius:var(--r-lg);box-shadow:var(--shadow-lg);width:100%;max-width:520px;max-height:90vh;overflow-y:auto}
+.modal-header{padding:20px;border-bottom:1px solid var(--dc-border-lt);display:flex;align-items:center;justify-content:space-between}
+.modal-title{font-size:16px;font-weight:800;color:var(--dc-navy)}
+.modal-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--dc-muted);width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:var(--r)}
+.modal-close:hover{background:var(--dc-light);color:var(--dc-dark)}
+.modal-body{padding:20px}
+.modal-footer{padding:16px 20px;border-top:1px solid var(--dc-border-lt);display:flex;justify-content:flex-end;gap:8px}
+
+/* ── FORMS ── */
+.form-group{margin-bottom:16px}
+.form-label{display:block;font-size:12px;font-weight:700;color:var(--dc-navy);margin-bottom:6px;text-transform:uppercase;letter-spacing:.3px}
+.form-control{width:100%;padding:9px 12px;border:1.5px solid var(--dc-border);border-radius:var(--r);font-family:inherit;font-size:13px;color:var(--dc-dark);background:#fff;transition:border-color .15s}
+.form-control:focus{outline:none;border-color:var(--dc-blue);box-shadow:0 0 0 3px rgba(26,111,196,.1)}
+select.form-control{cursor:pointer}
+textarea.form-control{resize:vertical;min-height:80px}
+
+/* ── EMPTY STATE ── */
+.empty-state{text-align:center;padding:40px 20px;color:var(--dc-muted)}
+.empty-state svg{opacity:.3;margin-bottom:12px}
+.empty-state p{font-size:13px}
+
+/* ── ALERT ── */
+.alert{padding:12px 16px;border-radius:var(--r);font-size:13px;display:flex;align-items:flex-start;gap:10px;margin-bottom:16px}
+.alert-info{background:#EFF6FF;color:var(--dc-blue);border:1px solid #BFDBFE}
+.alert-warning{background:var(--dc-yellow-lt);color:var(--dc-yellow);border:1px solid #FCD34D}
+.alert-success{background:var(--dc-green-lt);color:var(--dc-green);border:1px solid #BBF7D0}
+
+/* ── TABS ── */
+.tabs{display:flex;gap:0;border-bottom:2px solid var(--dc-border-lt);margin-bottom:20px}
+.tab-btn{background:none;border:none;padding:10px 16px;font-family:inherit;font-size:13px;font-weight:600;color:var(--dc-muted);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-2px;transition:all .15s}
+.tab-btn:hover{color:var(--dc-navy)}
+.tab-btn.active{color:var(--dc-blue);border-bottom-color:var(--dc-blue)}
+
+/* ── TOOLTIP ── */
+.tooltip-wrap{position:relative;display:inline-flex}
+.tooltip-wrap .tooltip-text{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:var(--dc-dark);color:#fff;font-size:11px;padding:4px 8px;border-radius:4px;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .15s;z-index:999}
+.tooltip-wrap:hover .tooltip-text{opacity:1}
+
+/* ── PIPELINE RINGS ── */
+.pipeline-ring{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;font-size:11px;font-weight:800;flex-shrink:0}
+
+/* ── MISC ── */
+.text-center{text-align:center}
+.text-right{text-align:right}
+.text-muted{color:var(--dc-muted)}
+.fw-700{font-weight:700}
+.mb-0{margin-bottom:0}
+.mb-12{margin-bottom:12px}
+.mb-16{margin-bottom:16px}
+.mb-20{margin-bottom:20px}
+.flex{display:flex}
+.flex-col{display:flex;flex-direction:column}
+.items-center{align-items:center}
+.justify-between{justify-content:space-between}
+.gap-8{gap:8px}
+.gap-12{gap:12px}
+.gap-16{gap:16px}
+.flex-1{flex:1}
+.divider{border:none;border-top:1px solid var(--dc-border-lt);margin:16px 0}
+.dc-logo-text{font-weight:800;font-size:12px;letter-spacing:-.2px}
+.dc-logo-text .dc-o{color:var(--dc-orange)}
+a.plain{text-decoration:none;color:inherit}
+.lms-pill{display:inline-flex;align-items:center;gap:5px;background:var(--dc-orange-lt);color:var(--dc-orange-dk);font-size:11px;font-weight:700;padding:3px 8px;border-radius:20px}
+.lms-pill::before{content:"🎓";font-size:11px}
+.section-heading{font-size:13px;font-weight:700;color:var(--dc-navy);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;padding-bottom:8px;border-bottom:2px solid var(--dc-border-lt)}
+.tag{display:inline-flex;padding:2px 7px;background:var(--dc-light);border:1px solid var(--dc-border-lt);border-radius:20px;font-size:11px;color:var(--dc-mid);font-weight:500;margin:2px}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a class="navbar-brand" href="#">
+    <span class="brand-badge">PIPELINE</span>
+    <span>Succession Planning</span>
+    <span style="opacity:.4;font-weight:400">|</span>
+    <span class="dc-logo-text"><span class="dc-o">Digital</span>Chalk</span>
+  </a>
+  <div class="navbar-sep"></div>
+  <div class="navbar-nav" id="navLinks"></div>
+  <div style="margin-left:12px;position:relative">
+    <button class="user-pill" onclick="toggleUserDropdown()" id="userPillBtn">
+      <div class="user-avatar" id="navAvatarEl"></div>
+      <span id="navUserName"></span>
+      <span style="font-size:10px;opacity:.6">▼</span>
+    </button>
+    <div class="user-dropdown" id="userDropdown"></div>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<div id="app"></div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="modalBox" onclick="event.stopPropagation()">
+    <div class="modal-header">
+      <div class="modal-title" id="modalTitle"></div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+    <div class="modal-footer" id="modalFooter"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════
+// DATA
+// ═══════════════════════════════════════════════════════════
+
+const COLORS = ['#0E2A5E','#1A6FC4','#F5821F','#16A34A','#7C3AED','#DC2626','#D97706','#0891B2','#BE185D'];
+
+const USERS = {
+  patrick: { name:'Patrick', full:'Patrick Schulte', role:'executive', title:'CEO', dept:'Executive', email:'patrick@digitalchalk.com', color:'#0E2A5E' },
+  aaron:   { name:'Aaron',   full:'Aaron Torres',   role:'manager',   title:'Chief Revenue Officer', dept:'Sales', email:'aaron@digitalchalk.com', color:'#1A6FC4' },
+  rich:    { name:'Rich',    full:'Rich Williams',  role:'manager',   title:'Regional VP, Sales', dept:'Sales', email:'rich@digitalchalk.com', color:'#7C3AED' },
+  derian:  { name:'Derian',  full:'Derian Brown',   role:'manager',   title:'Director of Marketing', dept:'Marketing', email:'derian@digitalchalk.com', color:'#0891B2' },
+  jane:    { name:'Jane',    full:'Jane Smith',     role:'employee',  title:'Account Executive', dept:'Sales', email:'jane@digitalchalk.com', color:'#16A34A' },
+  john:    { name:'John',    full:'John Davis',     role:'employee',  title:'Account Executive', dept:'Sales', email:'john@digitalchalk.com', color:'#DC2626' },
+  mark:    { name:'Mark',    full:'Mark Johnson',   role:'employee',  title:'Sr. Account Executive', dept:'Sales', email:'mark@digitalchalk.com', color:'#D97706' },
+  sarah:   { name:'Sarah',   full:'Sarah Chen',     role:'manager',   title:'VP of Product', dept:'Product', email:'sarah@digitalchalk.com', color:'#BE185D' },
+  mike:    { name:'Mike',    full:'Mike Rodriguez', role:'manager',   title:'VP of Engineering', dept:'Engineering', email:'mike@digitalchalk.com', color:'#F5821F' },
+  lisa:    { name:'Lisa',    full:'Lisa Park',      role:'employee',  title:'Director, Customer Success', dept:'Customer Success', email:'lisa@digitalchalk.com', color:'#16A34A' },
+};
+
+const CRITICAL_ROLES = [
+  { id:'r1', title:'Chief Executive Officer', dept:'Executive', criticality:'critical', incumbentId:'patrick', retirementRisk:'low' },
+  { id:'r2', title:'Chief Revenue Officer', dept:'Sales', criticality:'critical', incumbentId:'aaron', retirementRisk:'medium' },
+  { id:'r3', title:'VP of Product', dept:'Product', criticality:'high', incumbentId:'sarah', retirementRisk:'high' },
+  { id:'r4', title:'VP of Engineering', dept:'Engineering', criticality:'critical', incumbentId:'mike', retirementRisk:'medium' },
+  { id:'r5', title:'Regional VP, Sales', dept:'Sales', criticality:'high', incumbentId:'rich', retirementRisk:'low' },
+  { id:'r6', title:'Director of Marketing', dept:'Marketing', criticality:'high', incumbentId:'derian', retirementRisk:'high' },
+  { id:'r7', title:'Director, Customer Success', dept:'Customer Success', criticality:'high', incumbentId:'lisa', retirementRisk:'medium' },
+];
+
+// performance 1-3 (low/med/high), potential 1-3
+const DEFAULT_RATINGS = {
+  patrick:{ perf:3, pot:3 }, aaron:{ perf:3, pot:3 }, rich:{ perf:3, pot:2 },
+  derian:{ perf:2, pot:3 }, jane:{ perf:3, pot:3 }, john:{ perf:2, pot:2 },
+  mark:{ perf:3, pot:2 }, sarah:{ perf:3, pot:3 }, mike:{ perf:2, pot:3 }, lisa:{ perf:3, pot:2 }
+};
+
+// Readiness: 'now' | '1-2y' | '3-5y'
+const DEFAULT_NOMINATIONS = [
+  { roleId:'r2', empId:'rich',   readiness:'1-2y',  strengths:'Strong relationships, proven closer', gaps:'Strategic planning, P&L experience', nominatedBy:'patrick' },
+  { roleId:'r2', empId:'mark',   readiness:'3-5y',  strengths:'Top quota attainment, technical knowledge', gaps:'Leadership experience, team management', nominatedBy:'aaron' },
+  { roleId:'r3', empId:'mike',   readiness:'1-2y',  strengths:'Deep technical background, customer empathy', gaps:'Product roadmapping, market research', nominatedBy:'sarah' },
+  { roleId:'r3', empId:'lisa',   readiness:'3-5y',  strengths:'Customer insight, process orientation', gaps:'Technical depth, roadmap experience', nominatedBy:'sarah' },
+  { roleId:'r4', empId:'derian', readiness:'3-5y',  strengths:'Digital expertise, data driven', gaps:'Engineering management, system architecture', nominatedBy:'mike' },
+  { roleId:'r5', empId:'mark',   readiness:'now',   strengths:'Team leadership experience, mentor', gaps:'Regional P&L, executive presence', nominatedBy:'aaron' },
+  { roleId:'r5', empId:'jane',   readiness:'1-2y',  strengths:'High performance, client leadership', gaps:'Budget management, cross-functional leadership', nominatedBy:'rich' },
+  { roleId:'r6', empId:'john',   readiness:'3-5y',  strengths:'Content creation, brand voice', gaps:'Budget management, strategy development', nominatedBy:'derian' },
+  { roleId:'r7', empId:'jane',   readiness:'1-2y',  strengths:'Client relationships, communication', gaps:'CS operations, team leadership', nominatedBy:'lisa' },
+];
+
+// DigitalChalk LMS Learning Paths
+const LMS_PATHS = [
+  {
+    id:'lp1', title:'Leadership Excellence Program', skillArea:'Leadership',
+    courses:8, duration:'12 hrs', level:'Advanced',
+    desc:'Build executive presence, strategic decision-making, and high-performance team leadership skills.',
+    url:'https://www.digitalchalk.com', tags:['Leadership','Strategy','Communication'],
+    targetGaps:['Leadership experience','Strategic planning','Executive presence','Team management']
+  },
+  {
+    id:'lp2', title:'Strategic Sales Management', skillArea:'Sales Leadership',
+    courses:6, duration:'9 hrs', level:'Intermediate',
+    desc:'Master pipeline management, revenue forecasting, and coaching techniques for sales leaders.',
+    url:'https://www.digitalchalk.com', tags:['Sales','Forecasting','Coaching'],
+    targetGaps:['P&L experience','Team management','Budget management','Revenue leadership']
+  },
+  {
+    id:'lp3', title:'Product Management Fundamentals', skillArea:'Product',
+    courses:10, duration:'15 hrs', level:'Intermediate',
+    desc:'Learn product roadmapping, user research, market analysis, and agile product delivery.',
+    url:'https://www.digitalchalk.com', tags:['Product','Roadmap','Agile'],
+    targetGaps:['Product roadmapping','Market research','Technical depth']
+  },
+  {
+    id:'lp4', title:'Data-Driven Decision Making', skillArea:'Analytics',
+    courses:5, duration:'7 hrs', level:'Intermediate',
+    desc:'Leverage data, dashboards, and KPI frameworks to drive business decisions with confidence.',
+    url:'https://www.digitalchalk.com', tags:['Analytics','KPIs','Data'],
+    targetGaps:['Data driven','System architecture','Market research']
+  },
+  {
+    id:'lp5', title:'Executive Communication & Presence', skillArea:'Communication',
+    courses:4, duration:'6 hrs', level:'Advanced',
+    desc:'Develop board-level communication, executive presence, and high-stakes presentation skills.',
+    url:'https://www.digitalchalk.com', tags:['Communication','Presentation','Executive'],
+    targetGaps:['Executive presence','Regional P&L','Strategic planning']
+  },
+  {
+    id:'lp6', title:'Change Management Essentials', skillArea:'Change Management',
+    courses:5, duration:'8 hrs', level:'Intermediate',
+    desc:'Lead organizational change with proven frameworks for adoption, resistance, and transformation.',
+    url:'https://www.digitalchalk.com', tags:['Change','Leadership','Operations'],
+    targetGaps:['Cross-functional leadership','Process orientation','Strategy development']
+  },
+  {
+    id:'lp7', title:'Customer Success Leadership', skillArea:'Customer Success',
+    courses:7, duration:'10 hrs', level:'Intermediate',
+    desc:'Build world-class CS operations, retention programs, and customer health scoring systems.',
+    url:'https://www.digitalchalk.com', tags:['Customer Success','Retention','NPS'],
+    targetGaps:['CS operations','Team leadership','Customer empathy']
+  },
+  {
+    id:'lp8', title:'Technical Leadership & Architecture', skillArea:'Engineering',
+    courses:9, duration:'14 hrs', level:'Advanced',
+    desc:'Bridge engineering and business — systems architecture, engineering management, and technical strategy.',
+    url:'https://www.digitalchalk.com', tags:['Engineering','Architecture','Leadership'],
+    targetGaps:['Engineering management','System architecture','Technical depth']
+  },
+  {
+    id:'lp9', title:'Financial Acumen for Leaders', skillArea:'Finance',
+    courses:5, duration:'7 hrs', level:'Intermediate',
+    desc:'Understand P&L, budgeting, financial modeling, and ROI analysis for non-financial leaders.',
+    url:'https://www.digitalchalk.com', tags:['Finance','P&L','Budgeting'],
+    targetGaps:['P&L experience','Budget management','Regional P&L']
+  },
+  {
+    id:'lp10', title:'Digital Marketing & Brand Strategy', skillArea:'Marketing',
+    courses:8, duration:'11 hrs', level:'Intermediate',
+    desc:'Master demand generation, brand positioning, content strategy, and marketing analytics.',
+    url:'https://www.digitalchalk.com', tags:['Marketing','Brand','Digital'],
+    targetGaps:['Strategy development','Brand voice','Digital expertise']
+  }
+];
+
+// Default development goals per employee
+const DEFAULT_GOALS = {
+  jane:  [
+    { id:'g1', title:'Complete Leadership Excellence Program on DigitalChalk', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp1' },
+    { id:'g2', title:'Lead 2 cross-functional projects with direct report feedback', status:'pending', targetDate:'2026-09-30', lmsId:null },
+    { id:'g3', title:'Complete Customer Success Leadership path', status:'pending', targetDate:'2026-12-31', lmsId:'lp7' },
+  ],
+  mark:  [
+    { id:'g1', title:'Complete Strategic Sales Management on DigitalChalk', status:'completed', targetDate:'2026-03-01', lmsId:'lp2' },
+    { id:'g2', title:'Complete Financial Acumen for Leaders', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp9' },
+    { id:'g3', title:'Shadow Aaron on 3 executive sales presentations', status:'in-progress', targetDate:'2026-07-31', lmsId:null },
+  ],
+  john:  [
+    { id:'g1', title:'Complete Data-Driven Decision Making path', status:'in-progress', targetDate:'2026-05-31', lmsId:'lp4' },
+    { id:'g2', title:'Complete Digital Marketing & Brand Strategy', status:'pending', targetDate:'2026-09-30', lmsId:'lp10' },
+  ],
+  aaron: [
+    { id:'g1', title:'Complete Executive Communication & Presence', status:'completed', targetDate:'2026-02-28', lmsId:'lp5' },
+    { id:'g2', title:'Build CEO succession readiness dossier', status:'in-progress', targetDate:'2026-06-30', lmsId:null },
+  ],
+  rich:  [
+    { id:'g1', title:'Complete Financial Acumen for Leaders', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp9' },
+    { id:'g2', title:'Complete Executive Communication & Presence', status:'pending', targetDate:'2026-08-31', lmsId:'lp5' },
+  ],
+  derian:[
+    { id:'g1', title:'Complete Change Management Essentials', status:'in-progress', targetDate:'2026-05-31', lmsId:'lp6' },
+    { id:'g2', title:'Complete Technical Leadership & Architecture path', status:'pending', targetDate:'2026-10-31', lmsId:'lp8' },
+  ],
+  sarah: [
+    { id:'g1', title:'Complete Leadership Excellence Program', status:'completed', targetDate:'2026-01-31', lmsId:'lp1' },
+    { id:'g2', title:'Complete Financial Acumen for Leaders', status:'in-progress', targetDate:'2026-05-31', lmsId:'lp9' },
+  ],
+  mike:  [
+    { id:'g1', title:'Complete Product Management Fundamentals', status:'in-progress', targetDate:'2026-06-30', lmsId:'lp3' },
+    { id:'g2', title:'Complete Leadership Excellence Program', status:'pending', targetDate:'2026-09-30', lmsId:'lp1' },
+  ],
+  lisa:  [
+    { id:'g1', title:'Complete Customer Success Leadership path', status:'completed', targetDate:'2026-02-28', lmsId:'lp7' },
+    { id:'g2', title:'Complete Leadership Excellence Program', status:'in-progress', targetDate:'2026-07-31', lmsId:'lp1' },
+  ],
+  patrick:[
+    { id:'g1', title:'Annual CEO peer group / board alignment', status:'in-progress', targetDate:'2026-12-31', lmsId:null },
+  ]
+};
+
+const COMPETENCIES = {
+  executive: ['Strategic Leadership','Financial Acumen','Communication','Change Management','Talent Development'],
+  manager:   ['Team Leadership','Coaching & Mentoring','Budget Management','Cross-functional Collaboration','Strategic Thinking'],
+  employee:  ['Job Expertise','Initiative','Communication','Collaboration','Growth Mindset']
+};
+
+const DEFAULT_COMP_SCORES = {
+  patrick:{ 'Strategic Leadership':5,'Financial Acumen':5,'Communication':5,'Change Management':4,'Talent Development':4 },
+  aaron:  { 'Team Leadership':5,'Coaching & Mentoring':4,'Budget Management':4,'Cross-functional Collaboration':5,'Strategic Thinking':5 },
+  rich:   { 'Team Leadership':4,'Coaching & Mentoring':4,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':3 },
+  derian: { 'Team Leadership':3,'Coaching & Mentoring':3,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':4 },
+  jane:   { 'Job Expertise':5,'Initiative':5,'Communication':5,'Collaboration':4,'Growth Mindset':5 },
+  john:   { 'Job Expertise':3,'Initiative':3,'Communication':4,'Collaboration':4,'Growth Mindset':3 },
+  mark:   { 'Job Expertise':5,'Initiative':4,'Communication':4,'Collaboration':4,'Growth Mindset':4 },
+  sarah:  { 'Team Leadership':5,'Coaching & Mentoring':4,'Budget Management':4,'Cross-functional Collaboration':5,'Strategic Thinking':5 },
+  mike:   { 'Team Leadership':3,'Coaching & Mentoring':3,'Budget Management':3,'Cross-functional Collaboration':4,'Strategic Thinking':4 },
+  lisa:   { 'Job Expertise':5,'Initiative':4,'Communication':5,'Collaboration':5,'Growth Mindset':4 },
+};
+
+// LMS progress per user (lmsId -> %)
+const DEFAULT_LMS_PROGRESS = {
+  jane:  { lp1:45, lp7:0 },
+  mark:  { lp2:100, lp9:60 },
+  john:  { lp4:30 },
+  aaron: { lp5:100 },
+  rich:  { lp9:55 },
+  derian:{ lp6:40 },
+  sarah: { lp1:100, lp9:70 },
+  mike:  { lp3:25 },
+  lisa:  { lp7:100, lp1:35 },
+  patrick:{}
+};
+
+// ═══════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════
+const LS_KEY = 'pipeline_v1';
+
+function loadState() {
+  try {
+    const s = localStorage.getItem(LS_KEY);
+    if (s) return JSON.parse(s);
+  } catch(e) {}
+  return null;
+}
+
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(STATE)); } catch(e) {}
+}
+
+function initState() {
+  const saved = loadState();
+  return {
+    currentUser: saved?.currentUser || 'patrick',
+    view: saved?.view || 'dashboard',
+    ratings: saved?.ratings || { ...DEFAULT_RATINGS },
+    nominations: saved?.nominations ? saved.nominations : [...DEFAULT_NOMINATIONS],
+    goals: saved?.goals || JSON.parse(JSON.stringify(DEFAULT_GOALS)),
+    compScores: saved?.compScores || JSON.parse(JSON.stringify(DEFAULT_COMP_SCORES)),
+    lmsProgress: saved?.lmsProgress || JSON.parse(JSON.stringify(DEFAULT_LMS_PROGRESS)),
+    activeTab: saved?.activeTab || {},
+  };
+}
+
+let STATE = initState();
+
+function setState(updates) {
+  Object.assign(STATE, updates);
+  saveState();
+  render();
+}
+
+// ═══════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════
+function initials(name) {
+  return name.split(' ').map(w=>w[0]).join('').toUpperCase().slice(0,2);
+}
+
+function avatarHtml(userId, size=32, className='') {
+  const u = USERS[userId];
+  const sz = `width:${size}px;height:${size}px;font-size:${Math.round(size*0.37)}px`;
+  return `<div class="user-avatar ${className}" style="${sz};background:${u.color}">${initials(u.full)}</div>`;
+}
+
+function badgeReadiness(r) {
+  if (r==='now')  return `<span class="badge badge-green">Ready Now</span>`;
+  if (r==='1-2y') return `<span class="badge badge-yellow">1–2 Years</span>`;
+  if (r==='3-5y') return `<span class="badge badge-blue">3–5 Years</span>`;
+  return '';
+}
+
+function badgeCriticality(c) {
+  if (c==='critical') return `<span class="badge badge-red">Critical</span>`;
+  if (c==='high')     return `<span class="badge badge-orange">High</span>`;
+  return `<span class="badge badge-gray">Medium</span>`;
+}
+
+function riskDot(r) {
+  return `<div class="risk-dot risk-${r}" style="display:inline-block"></div>`;
+}
+
+function progressBar(pct, color='#1A6FC4') {
+  return `<div class="progress-wrap"><div class="progress-fill" style="width:${pct}%;background:${color}"></div></div>`;
+}
+
+function goalStatusBadge(s) {
+  if (s==='completed')   return `<span class="badge badge-green">✓ Completed</span>`;
+  if (s==='in-progress') return `<span class="badge badge-yellow">In Progress</span>`;
+  return `<span class="badge badge-gray">Pending</span>`;
+}
+
+function getNineBoxLabel(perf, pot) {
+  const labels = {
+    '1-1':'Underperformer','2-1':'Solid Contributor','3-1':'Skilled Specialist',
+    '1-2':'Growth Employee','2-2':'Core Player','3-2':'High Performer',
+    '1-3':'Future Star','2-3':'High Potential','3-3':'Top Talent'
+  };
+  return labels[`${perf}-${pot}`] || '';
+}
+
+function getNominationsForRole(roleId) {
+  return STATE.nominations.filter(n => n.roleId === roleId);
+}
+
+function getNominationsForEmp(empId) {
+  return STATE.nominations.filter(n => n.empId === empId);
+}
+
+function getRecommendedPaths(empId) {
+  const noms = getNominationsForEmp(empId);
+  const gaps = noms.flatMap(n => n.gaps.split(',').map(g => g.trim()));
+  const prog = STATE.lmsProgress[empId] || {};
+  return LMS_PATHS.filter(lp =>
+    lp.targetGaps.some(g => gaps.some(gap => g.toLowerCase().includes(gap.toLowerCase()) || gap.toLowerCase().includes(g.toLowerCase())))
+    || (prog[lp.id] !== undefined)
+  ).slice(0,5);
+}
+
+function getSuccessionCoverage() {
+  const covered = new Set(STATE.nominations.map(n=>n.roleId));
+  return { covered: covered.size, total: CRITICAL_ROLES.length };
+}
+
+function getReadyNowCount() {
+  return STATE.nominations.filter(n=>n.readiness==='now').length;
+}
+
+function getAtRiskRoles() {
+  return CRITICAL_ROLES.filter(r =>
+    r.retirementRisk === 'high' &&
+    STATE.nominations.filter(n=>n.roleId===r.id && n.readiness==='now').length === 0
+  );
+}
+
+// ═══════════════════════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════════════════════
+function getNavItems() {
+  const role = USERS[STATE.currentUser].role;
+  const items = [];
+  if (role === 'executive') items.push({ id:'dashboard', label:'Dashboard' });
+  if (role !== 'employee') {
+    items.push({ id:'ninebox', label:'9-Box Grid' });
+    items.push({ id:'critical', label:'Critical Roles' });
+    items.push({ id:'succession', label:'Succession Plans' });
+    items.push({ id:'talentpool', label:'Talent Pool' });
+  }
+  items.push({ id:'development', label:'My Development' });
+  items.push({ id:'profile', label:'My Profile' });
+  return items;
+}
+
+function renderNav() {
+  const u = USERS[STATE.currentUser];
+  document.getElementById('navAvatarEl').textContent = initials(u.full);
+  document.getElementById('navAvatarEl').style.background = u.color;
+  document.getElementById('navUserName').textContent = u.name;
+
+  const items = getNavItems();
+  document.getElementById('navLinks').innerHTML = items.map(i =>
+    `<button class="nav-btn ${STATE.view===i.id?'active':''}" onclick="navigate('${i.id}')">${i.label}</button>`
+  ).join('');
+
+  // user dropdown
+  const roles = { executive:'Executive', manager:'Manager', employee:'Employee' };
+  const groups = [
+    { label:'Executive', keys:['patrick'] },
+    { label:'Management', keys:['aaron','rich','derian','sarah','mike'] },
+    { label:'Employees', keys:['jane','john','mark','lisa'] },
+  ];
+  document.getElementById('userDropdown').innerHTML = groups.map(g => `
+    <div class="dropdown-section">
+      <div class="dropdown-label">${g.label}</div>
+      ${g.keys.map(k => {
+        const uu = USERS[k];
+        return `<div class="dropdown-item ${k===STATE.currentUser?'active-user':''}" onclick="switchUser('${k}')">
+          <div class="di-avatar" style="background:${uu.color}">${initials(uu.full)}</div>
+          <div class="di-info">
+            <div class="di-name">${uu.full}</div>
+            <div class="di-role">${uu.title}</div>
+          </div>
+          ${k===STATE.currentUser?'<span style="color:#1A6FC4;font-size:14px">✓</span>':''}
+        </div>`;
+      }).join('')}
+    </div>
+  `).join('');
+}
+
+function toggleUserDropdown() {
+  document.getElementById('userDropdown').classList.toggle('open');
+}
+
+document.addEventListener('click', e => {
+  if (!document.getElementById('userPillBtn').contains(e.target)) {
+    document.getElementById('userDropdown').classList.remove('open');
+  }
+});
+
+function switchUser(key) {
+  const validViews = getNavItemsForUser(key).map(i=>i.id);
+  const nextView = validViews.includes(STATE.view) ? STATE.view :
+    (USERS[key].role === 'executive' ? 'dashboard' : USERS[key].role === 'manager' ? 'ninebox' : 'development');
+  setState({ currentUser: key, view: nextView });
+  document.getElementById('userDropdown').classList.remove('open');
+}
+
+function getNavItemsForUser(key) {
+  const role = USERS[key].role;
+  const items = [];
+  if (role==='executive') items.push({id:'dashboard'});
+  if (role!=='employee') { items.push({id:'ninebox'},{id:'critical'},{id:'succession'},{id:'talentpool'}); }
+  items.push({id:'development'},{id:'profile'});
+  return items;
+}
+
+function navigate(view) {
+  setState({ view });
+}
+
+// ═══════════════════════════════════════════════════════════
+// MODAL
+// ═══════════════════════════════════════════════════════════
+function openModal(title, bodyHtml, footerHtml='') {
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalBody').innerHTML = bodyHtml;
+  document.getElementById('modalFooter').innerHTML = footerHtml;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (!e || e.target === document.getElementById('modalOverlay')) {
+    document.getElementById('modalOverlay').classList.remove('open');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// VIEW: EXECUTIVE DASHBOARD
+// ═══════════════════════════════════════════════════════════
+function renderDashboard() {
+  const cov = getSuccessionCoverage();
+  const readyNow = getReadyNowCount();
+  const atRisk = getAtRiskRoles();
+  const highPot = Object.entries(STATE.ratings).filter(([,r])=>r.pot===3).length;
+  const covPct = Math.round((cov.covered/cov.total)*100);
+
+  const nineBoxCounts = { star:0, highPerf:0, futureStar:0, core:0, atRisk:0 };
+  Object.values(STATE.ratings).forEach(r=>{
+    if(r.perf===3&&r.pot===3) nineBoxCounts.star++;
+    else if(r.perf===3&&r.pot>=2) nineBoxCounts.highPerf++;
+    else if(r.pot===3) nineBoxCounts.futureStar++;
+    else if(r.perf>=2&&r.pot>=2) nineBoxCounts.core++;
+    else nineBoxCounts.atRisk++;
+  });
+
+  return `
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Executive Dashboard</div>
+        <div class="page-subtitle">Org-wide succession health — ${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</div>
+      </div>
+      <button class="btn btn-orange" onclick="openBoardReport()">📊 Board Report</button>
+    </div>
+
+    <div class="stat-grid stat-grid-4">
+      <div class="stat-card">
+        <div class="sc-label">Succession Coverage</div>
+        <div class="sc-value">${covPct}%</div>
+        <div class="sc-sub">${cov.covered} of ${cov.total} critical roles covered</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:${covPct}%;background:#1A6FC4"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Ready-Now Successors</div>
+        <div class="sc-value" style="color:#16A34A">${readyNow}</div>
+        <div class="sc-sub">Nominated across all critical roles</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:${Math.min(100,readyNow*20)}%;background:#16A34A"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">High-Potential Employees</div>
+        <div class="sc-value" style="color:#7C3AED">${highPot}</div>
+        <div class="sc-sub">Top-right 9-box quadrants</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:${Math.round((highPot/Object.keys(USERS).length)*100)}%;background:#7C3AED"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">At-Risk Roles (No Ready-Now)</div>
+        <div class="sc-value" style="color:#DC2626">${atRisk.length}</div>
+        <div class="sc-sub">High retirement risk, no immediate successor</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:${Math.round((atRisk.length/cov.total)*100)}%;background:#DC2626"></div></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- At-Risk Roles -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚠️ At-Risk Critical Roles</div>
+          <button class="btn btn-sm btn-outline" onclick="navigate('critical')">View All</button>
+        </div>
+        <div class="card-body" style="padding:0">
+          ${atRisk.length === 0
+            ? `<div class="empty-state"><p style="padding:20px">✅ All high-risk roles have ready-now successors</p></div>`
+            : atRisk.map(r => {
+                const noms = getNominationsForRole(r.id);
+                const inc = USERS[r.incumbentId];
+                return `<div style="padding:14px 16px;border-bottom:1px solid var(--dc-border-lt);display:flex;align-items:center;gap:12px">
+                  <div class="risk-dot risk-${r.retirementRisk}" style="width:10px;height:10px;border-radius:50%;flex-shrink:0"></div>
+                  <div style="flex:1">
+                    <div style="font-weight:700;font-size:13px;color:var(--dc-navy)">${r.title}</div>
+                    <div style="font-size:12px;color:var(--dc-muted)">${r.dept} · Incumbent: ${inc.full}</div>
+                  </div>
+                  <div style="text-align:right">
+                    ${badgeCriticality(r.criticality)}
+                    <div style="font-size:11px;color:var(--dc-muted);margin-top:4px">${noms.length} nominee${noms.length!==1?'s':''}</div>
+                  </div>
+                </div>`;
+              }).join('')
+          }
+        </div>
+      </div>
+
+      <!-- Talent Distribution -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Talent Distribution (9-Box)</div>
+          <button class="btn btn-sm btn-outline" onclick="navigate('ninebox')">View Grid</button>
+        </div>
+        <div class="card-body">
+          ${[
+            { label:'Top Talent (High Perf + High Pot)', count:nineBoxCounts.star, color:'#16A34A', bg:'#DCFCE7' },
+            { label:'High Performers', count:nineBoxCounts.highPerf, color:'#1A6FC4', bg:'#DBEAFE' },
+            { label:'Future Stars (High Pot)', count:nineBoxCounts.futureStar, color:'#7C3AED', bg:'#EDE9FE' },
+            { label:'Core Players', count:nineBoxCounts.core, color:'#D97706', bg:'#FEF3C7' },
+            { label:'Needs Attention', count:nineBoxCounts.atRisk, color:'#DC2626', bg:'#FEE2E2' },
+          ].map(item => `
+            <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px">
+              <div style="width:32px;height:32px;border-radius:var(--r);background:${item.bg};display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:800;color:${item.color};flex-shrink:0">${item.count}</div>
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600;margin-bottom:3px">${item.label}</div>
+                ${progressBar(Math.round((item.count/Object.keys(USERS).length)*100), item.color)}
+              </div>
+              <div style="font-size:12px;color:var(--dc-muted)">${Math.round((item.count/Object.keys(USERS).length)*100)}%</div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Succession Pipeline by Role -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Succession Pipeline by Role</div>
+        </div>
+        <div class="card-body" style="padding:0">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Critical Role</th><th>Dept</th><th>Ready Now</th><th>1–2 Yrs</th><th>3–5 Yrs</th><th>Risk</th></tr></thead>
+              <tbody>
+              ${CRITICAL_ROLES.map(r=>{
+                const noms = getNominationsForRole(r.id);
+                const rn = noms.filter(n=>n.readiness==='now').length;
+                const y12 = noms.filter(n=>n.readiness==='1-2y').length;
+                const y35 = noms.filter(n=>n.readiness==='3-5y').length;
+                return `<tr>
+                  <td><span style="font-weight:700;color:var(--dc-navy)">${r.title}</span></td>
+                  <td><span class="text-muted">${r.dept}</span></td>
+                  <td>${rn>0?`<span style="color:#16A34A;font-weight:700">${rn}</span>`:`<span style="color:#DC2626">—</span>`}</td>
+                  <td>${y12>0?`<span style="color:#D97706;font-weight:700">${y12}</span>`:'—'}</td>
+                  <td>${y35>0?`<span style="color:#1A6FC4;font-weight:700">${y35}</span>`:'—'}</td>
+                  <td><div style="display:flex;align-items:center;gap:6px"><div class="risk-dot risk-${r.retirementRisk}"></div><span style="font-size:12px;text-transform:capitalize">${r.retirementRisk}</span></div></td>
+                </tr>`;
+              }).join('')}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- LMS Engagement -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎓 DigitalChalk LMS Engagement</div>
+          <a href="https://www.digitalchalk.com" target="_blank" class="btn btn-sm btn-lms">Open LMS</a>
+        </div>
+        <div class="card-body" style="padding:0">
+          ${Object.keys(USERS).map(uid => {
+            const prog = STATE.lmsProgress[uid] || {};
+            const started = Object.keys(prog).filter(k=>prog[k]>0).length;
+            const completed = Object.keys(prog).filter(k=>prog[k]===100).length;
+            const avg = started>0?Math.round(Object.values(prog).reduce((a,b)=>a+b,0)/Object.keys(prog).length):0;
+            return `<div style="padding:12px 16px;border-bottom:1px solid var(--dc-border-lt);display:flex;align-items:center;gap:10px">
+              ${avatarHtml(uid,30)}
+              <div style="flex:1">
+                <div style="font-size:13px;font-weight:600">${USERS[uid].full}</div>
+                <div style="display:flex;align-items:center;gap:8px;margin-top:4px">
+                  ${progressBar(avg,'#F5821F')}
+                  <span style="font-size:11px;color:var(--dc-muted);white-space:nowrap">${avg}%</span>
+                </div>
+              </div>
+              <div style="text-align:right">
+                <div style="font-size:12px;font-weight:700;color:#F5821F">${completed} done</div>
+                <div style="font-size:11px;color:var(--dc-muted)">${started} active</div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openBoardReport() {
+  const cov = getSuccessionCoverage();
+  const readyNow = getReadyNowCount();
+  const atRisk = getAtRiskRoles();
+  openModal('Board-Ready Succession Report', `
+    <div class="alert alert-info" style="margin-bottom:16px">📋 This summary is formatted for board-level presentation. Print or export as needed.</div>
+    <div style="font-size:14px;line-height:1.8">
+      <div style="font-weight:800;font-size:16px;color:var(--dc-navy);margin-bottom:12px">DigitalChalk — Succession Planning Summary</div>
+      <div style="color:var(--dc-muted);font-size:12px;margin-bottom:16px">${new Date().toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</div>
+      <div class="section-heading">Key Metrics</div>
+      <ul style="padding-left:20px;margin-bottom:16px">
+        <li><strong>Succession Coverage:</strong> ${cov.covered}/${cov.total} critical roles (${Math.round((cov.covered/cov.total)*100)}%)</li>
+        <li><strong>Ready-Now Successors:</strong> ${readyNow} nominated</li>
+        <li><strong>High-Potential Talent:</strong> ${Object.values(STATE.ratings).filter(r=>r.pot===3).length} employees in top potential tier</li>
+        <li><strong>At-Risk Roles (no immediate successor):</strong> ${atRisk.length}</li>
+      </ul>
+      <div class="section-heading">At-Risk Roles Requiring Attention</div>
+      ${atRisk.length===0
+        ? '<p style="color:#16A34A;font-weight:600">✅ No critical gaps identified</p>'
+        : `<ul style="padding-left:20px">${atRisk.map(r=>`<li>${r.title} (${r.dept})</li>`).join('')}</ul>`
+      }
+      <div class="section-heading" style="margin-top:16px">LMS Training Activity</div>
+      <p>All succession nominees are actively enrolled in DigitalChalk learning paths aligned to their identified skill gaps. Training completion is tracked in real-time.</p>
+    </div>
+  `, `<button class="btn btn-ghost" onclick="closeModal()">Close</button><button class="btn btn-orange" onclick="window.print()">🖨 Print</button>`);
+}
+
+// ═══════════════════════════════════════════════════════════
+// VIEW: 9-BOX GRID
+// ═══════════════════════════════════════════════════════════
+function renderNineBox() {
+  // Build cells: [perf1..3][pot1..3] → perf=col(x), pot=row(y, reversed so high pot is top)
+  const cells = {};
+  for (let p=1;p<=3;p++) for (let pot=1;pot<=3;pot++) cells[`${p}-${pot}`] = [];
+  Object.entries(STATE.ratings).forEach(([uid,r]) => cells[`${r.perf}-${r.pot}`].push(uid));
+
+  const cellDefs = [
+    // [perf, pot, label, colorClass]
+    [1,3,'Future Star','nb-02'], [2,3,'High Potential','nb-12'], [3,3,'Top Talent','nb-22'],
+    [1,2,'Growth Employee','nb-01'], [2,2,'Core Player','nb-11'], [3,2,'High Performer','nb-21'],
+    [1,1,'Underperformer','nb-00'], [2,1,'Solid Contributor','nb-10'], [3,1,'Skilled Specialist','nb-20'],
+  ];
+
+  const chipColors = { 'executive':'#0E2A5E','manager':'#1A6FC4','employee':'#16A34A' };
+
+  return `
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">9-Box Talent Grid</div>
+        <div class="page-subtitle">Performance vs. Potential — click any employee to view profile & development plan</div>
+      </div>
+      <button class="btn btn-orange" onclick="openRatingEditor()">✏️ Edit Ratings</button>
+    </div>
+
+    <div class="alert alert-info mb-16">
+      <div><strong>How to read this grid:</strong> X-axis = Performance (current role), Y-axis = Potential (growth capacity). Top-right = Top Talent. Use ratings to drive succession decisions and DigitalChalk learning path assignments.</div>
+    </div>
+
+    <div class="card" style="margin-bottom:20px">
+      <div class="card-body">
+        <div class="nine-box-wrap">
+          <div class="nine-box-y-label">← Low &nbsp;&nbsp;&nbsp; POTENTIAL &nbsp;&nbsp;&nbsp; High →</div>
+          <div class="nine-box-grid">
+            ${cellDefs.map(([perf,pot,label,cls]) => {
+              const emps = cells[`${perf}-${pot}`];
+              return `<div class="${cls} nb-cell" style="border-radius:var(--r)">
+                <div class="nb-cell-label" style="font-size:10px;font-weight:700;opacity:.7">${label}</div>
+                <div class="nb-cell-chips">
+                  ${emps.map(uid => {
+                    const u = USERS[uid];
+                    return `<div class="nb-chip" style="background:${u.color};color:#fff" onclick="openEmpModal('${uid}')" title="${u.full} — ${u.title}">${u.name}</div>`;
+                  }).join('')}
+                  ${emps.length===0 ? '<span style="font-size:11px;opacity:.4;padding:2px">—</span>' : ''}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+          <div></div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:4px">
+            ${['Low','Medium','High'].map(l=>`<div style="text-align:center;font-size:10px;font-weight:700;color:var(--dc-muted);text-transform:uppercase;letter-spacing:.4px">${l}</div>`).join('')}
+          </div>
+        </div>
+        <div style="text-align:center;font-size:11px;font-weight:700;color:var(--dc-muted);text-transform:uppercase;letter-spacing:.4px;margin-top:6px">← Low &nbsp;&nbsp; PERFORMANCE &nbsp;&nbsp; High →</div>
+      </div>
+    </div>
+
+    <!-- Legend & Summary -->
+    <div class="two-col">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Legend</div></div>
+        <div class="card-body" style="padding:12px 16px">
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">
+            ${cellDefs.reverse().map(([p,pot,label,cls])=>`
+              <div class="${cls}" style="padding:8px;border-radius:var(--r);font-size:11px;font-weight:700;text-align:center">${label}</div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">All Employees</div></div>
+        <div class="card-body" style="padding:0">
+          ${Object.keys(USERS).map(uid => {
+            const r = STATE.ratings[uid] || {perf:2,pot:2};
+            const label = getNineBoxLabel(r.perf,r.pot);
+            return `<div style="display:flex;align-items:center;gap:10px;padding:10px 16px;border-bottom:1px solid var(--dc-border-lt);cursor:pointer" onclick="openEmpModal('${uid}')">
+              ${avatarHtml(uid,32)}
+              <div style="flex:1">
+                <div style="font-weight:700;font-size:13px">${USERS[uid].full}</div>
+                <div style="font-size:11px;color:var(--dc-muted)">${USERS[uid].title}</div>
+              </div>
+              <div style="text-align:right">
+                <span class="badge badge-navy" style="font-size:10px">${label}</span>
+                <div style="font-size:11px;color:var(--dc-muted);margin-top:2px">P${r.perf} / Pot${r.pot}</div>
+              </div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openRatingEditor() {
+  const rows = Object.keys(USERS).map(uid => {
+    const r = STATE.ratings[uid] || {perf:2,pot:2};
+    return `<tr>
+      <td style="padding:8px 12px">
+        <div style="display:flex;align-items:center;gap:8px">
+          ${avatarHtml(uid,28)}
+          <div>
+            <div style="font-weight:700;font-size:13px">${USERS[uid].full}</div>
+            <div style="font-size:11px;color:var(--dc-muted)">${USERS[uid].title}</div>
+          </div>
+        </div>
+      </td>
+      <td style="padding:8px 12px">
+        <select class="form-control" id="perf_${uid}" style="width:80px">
+          ${[1,2,3].map(v=>`<option value="${v}" ${r.perf===v?'selected':''}>${v===1?'Low':v===2?'Med':'High'}</option>`).join('')}
+        </select>
+      </td>
+      <td style="padding:8px 12px">
+        <select class="form-control" id="pot_${uid}" style="width:80px">
+          ${[1,2,3].map(v=>`<option value="${v}" ${r.pot===v?'selected':''}>${v===1?'Low':v===2?'Med':'High'}</option>`).join('')}
+        </select>
+      </td>
+    </tr>`;
+  }).join('');
+
+  openModal('Edit Talent Ratings',
+    `<div class="alert alert-info mb-16">Ratings drive the 9-box grid and succession readiness scoring.</div>
+     <div class="table-wrap"><table>
+       <thead><tr><th>Employee</th><th>Performance</th><th>Potential</th></tr></thead>
+       <tbody>${rows}</tbody>
+     </table></div>`,
+    `<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+     <button class="btn btn-primary" onclick="saveRatings()">Save Ratings</button>`
+  );
+}
+
+function saveRatings() {
+  const newRatings = { ...STATE.ratings };
+  Object.keys(USERS).forEach(uid => {
+    const perf = parseInt(document.getElementById(`perf_${uid}`)?.value || 2);
+    const pot  = parseInt(document.getElementById(`pot_${uid}`)?.value || 2);
+    newRatings[uid] = { perf, pot };
+  });
+  setState({ ratings: newRatings });
+  closeModal();
+}
+
+function openEmpModal(uid) {
+  const u = USERS[uid];
+  const r = STATE.ratings[uid] || {perf:2,pot:2};
+  const label = getNineBoxLabel(r.perf,r.pot);
+  const noms = getNominationsForEmp(uid);
+  openModal(u.full, `
+    <div style="display:flex;align-items:center;gap:14px;margin-bottom:16px;padding:16px;background:linear-gradient(135deg,var(--dc-navy),var(--dc-blue));border-radius:var(--r-lg);color:#fff">
+      ${avatarHtml(uid,48)}
+      <div>
+        <div style="font-size:16px;font-weight:800">${u.full}</div>
+        <div style="opacity:.8;font-size:13px">${u.title} · ${u.dept}</div>
+        <div style="margin-top:6px;display:flex;gap:8px">
+          <span class="badge badge-navy">9-Box: ${label}</span>
+          <span class="badge badge-orange">Perf ${r.perf}/3 · Pot ${r.pot}/3</span>
+        </div>
+      </div>
+    </div>
+    ${noms.length>0 ? `
+      <div class="section-heading">Nominated For</div>
+      ${noms.map(n=>{
+        const role = CRITICAL_ROLES.find(r=>r.id===n.roleId);
+        return `<div style="padding:8px 12px;background:var(--dc-light);border-radius:var(--r);margin-bottom:8px">
+          <div style="font-weight:700;font-size:13px">${role?.title}</div>
+          <div style="display:flex;gap:8px;margin-top:4px;flex-wrap:wrap">
+            ${badgeReadiness(n.readiness)}
+            <span class="badge badge-gray">${role?.dept}</span>
+          </div>
+          ${n.gaps?`<div style="font-size:12px;color:var(--dc-muted);margin-top:6px">Gaps: ${n.gaps}</div>`:''}
+        </div>`;
+      }).join('')}
+    ` : ''}
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn btn-primary btn-sm" onclick="closeModal();navigate('development')">View Development Plan</button>
+      <button class="btn btn-outline btn-sm" onclick="closeModal();navigate('profile')">View Profile</button>
+    </div>
+  `, `<button class="btn btn-ghost" onclick="closeModal()">Close</button>`);
+}
+
+// ═══════════════════════════════════════════════════════════
+// VIEW: CRITICAL ROLES
+// ═══════════════════════════════════════════════════════════
+function renderCritical() {
+  return `
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Critical Roles</div>
+        <div class="page-subtitle">Key positions requiring succession planning — manage risk and pipeline depth</div>
+      </div>
+      <button class="btn btn-orange" onclick="openAddNominee(null)">+ Add Successor</button>
+    </div>
+
+    <div class="stat-grid stat-grid-3" style="margin-bottom:24px">
+      <div class="stat-card">
+        <div class="sc-label">Critical Roles</div>
+        <div class="sc-value">${CRITICAL_ROLES.filter(r=>r.criticality==='critical').length}</div>
+        <div class="sc-sub">Require immediate succession coverage</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">High-Risk Incumbents</div>
+        <div class="sc-value" style="color:#DC2626">${CRITICAL_ROLES.filter(r=>r.retirementRisk==='high').length}</div>
+        <div class="sc-sub">High retirement / departure risk</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Fully Covered Roles</div>
+        <div class="sc-value" style="color:#16A34A">${CRITICAL_ROLES.filter(r=>getNominationsForRole(r.id).length>0).length}</div>
+        <div class="sc-sub">At least one nominated successor</div>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:16px">
+      ${CRITICAL_ROLES.map(role => {
+        const noms = getNominationsForRole(role.id);
+        const incumbent = USERS[role.incumbentId];
+        const hasReadyNow = noms.some(n=>n.readiness==='now');
+        return `
+        <div class="card">
+          <div class="card-header">
+            <div style="display:flex;align-items:center;gap:10px;flex:1">
+              <div class="risk-dot risk-${role.retirementRisk}" style="width:12px;height:12px;border-radius:50%"></div>
+              <div>
+                <div class="card-title">${role.title}</div>
+                <div style="font-size:12px;color:var(--dc-muted);font-weight:500">${role.dept}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              ${badgeCriticality(role.criticality)}
+              <span class="badge ${role.retirementRisk==='high'?'badge-red':role.retirementRisk==='medium'?'badge-yellow':'badge-green'}">${role.retirementRisk.charAt(0).toUpperCase()+role.retirementRisk.slice(1)} Risk</span>
+              ${!hasReadyNow&&role.retirementRisk==='high'?`<span class="badge badge-red">⚠ Gap</span>`:''}
+              <button class="btn btn-sm btn-outline" onclick="openAddNominee('${role.id}')">+ Nominee</button>
+            </div>
+          </div>
+          <div class="card-body">
+            <!-- Incumbent -->
+            <div style="display:flex;align-items:center;gap:10px;padding:10px 14px;background:#F8FAFF;border:1px solid var(--dc-border-lt);border-radius:var(--r);margin-bottom:14px">
+              ${avatarHtml(role.incumbentId,36)}
+              <div style="flex:1">
+                <div style="font-size:12px;font-weight:700;color:var(--dc-muted);text-transform:uppercase;letter-spacing:.4px">Current Incumbent</div>
+                <div style="font-weight:700;font-size:14px;color:var(--dc-navy)">${incumbent.full}</div>
+                <div style="font-size:12px;color:var(--dc-muted)">${incumbent.email}</div>
+              </div>
+            </div>
+            <!-- Nominees -->
+            ${noms.length===0
+              ? `<div style="text-align:center;padding:20px;color:var(--dc-muted);font-size:13px">No successors nominated yet. <button class="btn btn-sm btn-outline" style="margin-left:8px" onclick="openAddNominee('${role.id}')">Nominate someone</button></div>`
+              : `<div style="font-size:12px;font-weight:700;color:var(--dc-muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:8px">Successors (${noms.length})</div>
+                 <div style="display:flex;flex-direction:column;gap:8px">
+                 ${noms.map(nom => {
+                   const emp = USERS[nom.empId];
+                   const prog = STATE.lmsProgress[nom.empId]||{};
+                   const recs = getRecommendedPaths(nom.empId);
+                   const lmsActive = Object.values(prog).some(v=>v>0&&v<100);
+                   return `<div style="padding:12px 14px;border:1.5px solid var(--dc-border-lt);border-radius:var(--r-lg);background:#fff">
+                     <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                       ${avatarHtml(nom.empId,34)}
+                       <div style="flex:1">
+                         <div style="font-weight:700;font-size:13px">${emp.full}</div>
+                         <div style="font-size:11px;color:var(--dc-muted)">${emp.title} · ${emp.dept}</div>
+                       </div>
+                       <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                         ${badgeReadiness(nom.readiness)}
+                         ${lmsActive?`<span class="lms-pill">Training Active</span>`:''}
+                         <button class="btn btn-sm btn-ghost" onclick="openNomineeDetail('${role.id}','${nom.empId}')">Details</button>
+                         <button class="btn btn-sm" style="background:var(--dc-red-lt);color:var(--dc-red);border:none;padding:5px 10px;border-radius:var(--r);font-size:12px;font-weight:600;cursor:pointer" onclick="removeNominee('${role.id}','${nom.empId}')">Remove</button>
+                       </div>
+                     </div>
+                     ${nom.gaps?`<div style="margin-top:8px;padding:8px;background:var(--dc-yellow-lt);border-radius:var(--r);font-size:12px"><strong>Skill Gaps:</strong> ${nom.gaps}</div>`:''}
+                     ${recs.length>0?`<div style="margin-top:8px;display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+                       <span style="font-size:11px;font-weight:700;color:var(--dc-muted)">🎓 Recommended:</span>
+                       ${recs.slice(0,2).map(lp=>`<a href="${lp.url}" target="_blank" class="badge badge-orange" style="cursor:pointer;text-decoration:none">${lp.title}</a>`).join('')}
+                     </div>`:''}
+                   </div>`;
+                 }).join('')}
+                 </div>`
+            }
+          </div>
+        </div>`;
+      }).join('')}
+    </div>
+  </div>`;
+}
+
+function openAddNominee(roleId) {
+  const roleOptions = CRITICAL_ROLES.map(r=>`<option value="${r.id}" ${r.id===roleId?'selected':''}>${r.title} (${r.dept})</option>`).join('');
+  const empOptions = Object.entries(USERS).map(([k,u])=>`<option value="${k}">${u.full} — ${u.title}</option>`).join('');
+  openModal('Nominate a Successor',`
+    <div class="form-group">
+      <label class="form-label">Critical Role</label>
+      <select class="form-control" id="nom_role">${roleOptions}</select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Nominee</label>
+      <select class="form-control" id="nom_emp">${empOptions}</select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Readiness</label>
+      <select class="form-control" id="nom_readiness">
+        <option value="now">Ready Now</option>
+        <option value="1-2y" selected>1–2 Years</option>
+        <option value="3-5y">3–5 Years</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Key Strengths</label>
+      <textarea class="form-control" id="nom_strengths" placeholder="e.g. Strong relationships, proven leader…"></textarea>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Skill Gaps (for LMS recommendations)</label>
+      <textarea class="form-control" id="nom_gaps" placeholder="e.g. P&L experience, executive presence…"></textarea>
+    </div>
+  `,`<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+     <button class="btn btn-primary" onclick="saveNominee()">Save Nominee</button>`);
+}
+
+function saveNominee() {
+  const roleId  = document.getElementById('nom_role').value;
+  const empId   = document.getElementById('nom_emp').value;
+  const read    = document.getElementById('nom_readiness').value;
+  const str     = document.getElementById('nom_strengths').value.trim();
+  const gaps    = document.getElementById('nom_gaps').value.trim();
+  const exists  = STATE.nominations.find(n=>n.roleId===roleId&&n.empId===empId);
+  if (exists) { alert('This person is already nominated for that role.'); return; }
+  const newNoms = [...STATE.nominations, { roleId, empId, readiness:read, strengths:str, gaps, nominatedBy:STATE.currentUser }];
+  setState({ nominations: newNoms });
+  closeModal();
+}
+
+function removeNominee(roleId, empId) {
+  if (!confirm('Remove this successor nomination?')) return;
+  setState({ nominations: STATE.nominations.filter(n=>!(n.roleId===roleId&&n.empId===empId)) });
+}
+
+function openNomineeDetail(roleId, empId) {
+  const nom  = STATE.nominations.find(n=>n.roleId===roleId&&n.empId===empId);
+  const emp  = USERS[empId];
+  const role = CRITICAL_ROLES.find(r=>r.id===roleId);
+  const recs = getRecommendedPaths(empId);
+  const prog = STATE.lmsProgress[empId]||{};
+  openModal(`${emp.full} → ${role.title}`,`
+    <div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">
+      ${avatarHtml(empId,44)}
+      <div>
+        <div style="font-size:16px;font-weight:800;color:var(--dc-navy)">${emp.full}</div>
+        <div style="font-size:13px;color:var(--dc-muted)">${emp.title}</div>
+        <div style="margin-top:6px">${badgeReadiness(nom.readiness)}</div>
+      </div>
+    </div>
+    ${nom.strengths?`<div class="section-heading">Strengths</div><p style="font-size:13px;margin-bottom:16px">${nom.strengths}</p>`:''}
+    ${nom.gaps?`<div class="section-heading">Skill Gaps</div><p style="font-size:13px;margin-bottom:16px">${nom.gaps}</p>`:''}
+    ${recs.length>0?`
+      <div class="section-heading">🎓 Recommended DigitalChalk Learning Paths</div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        ${recs.map(lp=>{
+          const pct = prog[lp.id]||0;
+          return `<div style="padding:10px 12px;background:var(--dc-light);border-radius:var(--r);border:1px solid var(--dc-border-lt)">
+            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:6px">
+              <div style="font-weight:700;font-size:13px;color:var(--dc-navy)">${lp.title}</div>
+              <a href="${lp.url}" target="_blank" class="btn btn-sm btn-lms" style="flex-shrink:0">Launch</a>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px">
+              ${progressBar(pct,'#F5821F')}
+              <span style="font-size:11px;font-weight:700;color:var(--dc-orange-dk)">${pct}%</span>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    `:''}
+  `,`<button class="btn btn-ghost" onclick="closeModal()">Close</button>`);
+}
+
+// ═══════════════════════════════════════════════════════════
+// VIEW: SUCCESSION PLANS
+// ═══════════════════════════════════════════════════════════
+function renderSuccession() {
+  const myTeamIds = getMyTeamIds();
+  const visibleRoles = STATE.currentUser === 'patrick'
+    ? CRITICAL_ROLES
+    : CRITICAL_ROLES.filter(r => myTeamIds.includes(r.incumbentId) || myTeamIds.includes(r.id));
+
+  return `
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Succession Plans</div>
+        <div class="page-subtitle">Manage successor pipelines, readiness timelines, and development actions</div>
+      </div>
+      <button class="btn btn-orange" onclick="openAddNominee(null)">+ Nominate Successor</button>
+    </div>
+
+    ${CRITICAL_ROLES.map(role => {
+      const noms = getNominationsForRole(role.id);
+      const incumbent = USERS[role.incumbentId];
+      return `
+      <div class="succ-card mb-16">
+        <div class="succ-card-header">
+          <div>
+            <div class="succ-card-role">${role.title}</div>
+            <div class="succ-card-dept">${role.dept} · Incumbent: <strong>${incumbent.full}</strong></div>
+          </div>
+          <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+            ${badgeCriticality(role.criticality)}
+            <span class="badge ${role.retirementRisk==='high'?'badge-red':role.retirementRisk==='medium'?'badge-yellow':'badge-green'}">
+              ${riskDot(role.retirementRisk)} ${role.retirementRisk.charAt(0).toUpperCase()+role.retirementRisk.slice(1)} Risk
+            </span>
+          </div>
+        </div>
+        <div class="divider" style="margin:8px 0"></div>
+        <!-- Readiness pipeline bar -->
+        <div style="display:flex;gap:0;height:6px;border-radius:4px;overflow:hidden;background:var(--dc-border-lt)">
+          ${(()=>{
+            const rn=noms.filter(n=>n.readiness==='now').length;
+            const y12=noms.filter(n=>n.readiness==='1-2y').length;
+            const y35=noms.filter(n=>n.readiness==='3-5y').length;
+            const t=Math.max(rn+y12+y35,1);
+            return `<div style="width:${(rn/t)*100}%;background:#16A34A"></div>
+                    <div style="width:${(y12/t)*100}%;background:#D97706"></div>
+                    <div style="width:${(y35/t)*100}%;background:#1A6FC4"></div>`;
+          })()}
+        </div>
+        <div style="display:flex;gap:16px;margin-top:6px;margin-bottom:4px">
+          ${[['now','Ready Now','#16A34A'],['1-2y','1–2 Yrs','#D97706'],['3-5y','3–5 Yrs','#1A6FC4']].map(([r,l,c])=>{
+            const cnt=noms.filter(n=>n.readiness===r).length;
+            return `<span style="font-size:11px;font-weight:700;color:${c}">${cnt} ${l}</span>`;
+          }).join('')}
+          <span style="font-size:11px;color:var(--dc-muted);margin-left:auto">${noms.length} total nominee${noms.length!==1?'s':''}</span>
+        </div>
+        <!-- Nominee rows -->
+        <div class="succ-nominees">
+          ${noms.length===0
+            ? `<div style="font-size:13px;color:var(--dc-muted);padding:8px 0">No successors nominated. <button class="btn btn-sm btn-outline" onclick="openAddNominee('${role.id}')">Add Nominee</button></div>`
+            : noms.map(nom=>{
+                const emp=USERS[nom.empId];
+                const recs=getRecommendedPaths(nom.empId);
+                const prog=STATE.lmsProgress[nom.empId]||{};
+                const lmsActive=Object.values(prog).some(v=>v>0&&v<100);
+                return `<div class="nominee-row">
+                  <div class="nominee-avatar" style="background:${emp.color}">${initials(emp.full)}</div>
+                  <div class="nominee-info">
+                    <div class="nominee-name">${emp.full}</div>
+                    <div class="nominee-title">${emp.title}</div>
+                  </div>
+                  <div class="nominee-actions">
+                    ${badgeReadiness(nom.readiness)}
+                    ${lmsActive?`<span class="lms-pill">In Training</span>`:''}
+                    ${recs.length>0?`<a href="${recs[0].url}" target="_blank" class="btn btn-sm btn-lms">Open LMS</a>`:''}
+                    <button class="btn btn-sm btn-ghost" onclick="openNomineeDetail('${role.id}','${nom.empId}')">Details</button>
+                  </div>
+                </div>`;
+              }).join('')
+          }
+        </div>
+        <div style="margin-top:8px">
+          <button class="btn btn-sm btn-outline" onclick="openAddNominee('${role.id}')">+ Add Nominee</button>
+        </div>
+      </div>`;
+    }).join('')}
+  </div>`;
+}
+
+function getMyTeamIds() {
+  // simplified — executives see all, managers see their dept
+  if (USERS[STATE.currentUser].role==='executive') return Object.keys(USERS);
+  const myDept = USERS[STATE.currentUser].dept;
+  return Object.entries(USERS).filter(([,u])=>u.dept===myDept).map(([k])=>k);
+}
+
+// ═══════════════════════════════════════════════════════════
+// VIEW: TALENT POOL
+// ═══════════════════════════════════════════════════════════
+function renderTalentPool() {
+  const filter = STATE.activeTab?.talentPool || 'all';
+  const groups = [
+    { id:'all', label:'All Employees' },
+    { id:'top', label:'Top Talent' },
+    { id:'hipot', label:'High Potential' },
+    { id:'atRisk', label:'Needs Attention' },
+  ];
+
+  function filterEmps(id) {
+    const all = Object.keys(USERS);
+    if (id==='top')   return all.filter(u=>{ const r=STATE.ratings[u]; return r&&r.perf===3&&r.pot===3; });
+    if (id==='hipot') return all.filter(u=>{ const r=STATE.ratings[u]; return r&&r.pot===3; });
+    if (id==='atRisk') return all.filter(u=>{ const r=STATE.ratings[u]; return r&&r.perf===1&&r.pot===1; });
+    return all;
+  }
+
+  const emps = filterEmps(filter);
+
+  return `
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Talent Pool</div>
+        <div class="page-subtitle">Browse employees by performance tier, succession nominations, and development status</div>
+      </div>
+    </div>
+
+    <div class="tabs">
+      ${groups.map(g=>`<button class="tab-btn ${filter===g.id?'active':''}" onclick="setTalentFilter('${g.id}')">${g.label} <span style="font-size:11px;opacity:.6">(${filterEmps(g.id).length})</span></button>`).join('')}
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
+      ${emps.map(uid=>{
+        const u=USERS[uid];
+        const r=STATE.ratings[uid]||{perf:2,pot:2};
+        const label=getNineBoxLabel(r.perf,r.pot);
+        const noms=getNominationsForEmp(uid);
+        const goals=STATE.goals[uid]||[];
+        const doneGoals=goals.filter(g=>g.status==='completed').length;
+        const prog=STATE.lmsProgress[uid]||{};
+        const lmsDone=Object.values(prog).filter(v=>v===100).length;
+        const lmsAvg=Object.keys(prog).length>0?Math.round(Object.values(prog).reduce((a,b)=>a+b,0)/Object.keys(prog).length):0;
+        const boxClass={
+          '3-3':'nb-22','3-2':'nb-21','2-3':'nb-12','1-3':'nb-02',
+          '3-1':'nb-20','2-2':'nb-11','1-2':'nb-01','2-1':'nb-10','1-1':'nb-00'
+        }[`${r.perf}-${r.pot}`]||'nb-11';
+        return `
+        <div class="card" style="cursor:pointer" onclick="openEmpModal('${uid}')">
+          <div class="card-body">
+            <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
+              ${avatarHtml(uid,44)}
+              <div style="flex:1">
+                <div style="font-weight:800;font-size:14px;color:var(--dc-navy)">${u.full}</div>
+                <div style="font-size:12px;color:var(--dc-muted)">${u.title}</div>
+                <div style="font-size:11px;color:var(--dc-muted)">${u.dept}</div>
+              </div>
+              <div class="${boxClass}" style="padding:6px 8px;border-radius:var(--r);text-align:center">
+                <div style="font-size:9px;font-weight:800;opacity:.7;text-transform:uppercase;letter-spacing:.3px">9-Box</div>
+                <div style="font-size:11px;font-weight:800">${label}</div>
+              </div>
+            </div>
+            <!-- Stats row -->
+            <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+              <div style="text-align:center;padding:8px;background:var(--dc-light);border-radius:var(--r)">
+                <div style="font-size:16px;font-weight:800;color:var(--dc-navy)">${r.perf}/3</div>
+                <div style="font-size:10px;color:var(--dc-muted);text-transform:uppercase;font-weight:700">Perform</div>
+              </div>
+              <div style="text-align:center;padding:8px;background:var(--dc-light);border-radius:var(--r)">
+                <div style="font-size:16px;font-weight:800;color:var(--dc-purple)">${r.pot}/3</div>
+                <div style="font-size:10px;color:var(--dc-muted);text-transform:uppercase;font-weight:700">Potential</div>
+              </div>
+              <div style="text-align:center;padding:8px;background:var(--dc-orange-lt);border-radius:var(--r)">
+                <div style="font-size:16px;font-weight:800;color:var(--dc-orange-dk)">${lmsAvg}%</div>
+                <div style="font-size:10px;color:var(--dc-orange-dk);text-transform:uppercase;font-weight:700">LMS</div>
+              </div>
+            </div>
+            <!-- Succession badges -->
+            ${noms.length>0?`
+              <div style="margin-bottom:8px">
+                <div style="font-size:11px;font-weight:700;color:var(--dc-muted);margin-bottom:4px">SUCCESSION ROLES</div>
+                <div style="display:flex;gap:4px;flex-wrap:wrap">
+                  ${noms.map(n=>{
+                    const role=CRITICAL_ROLES.find(r=>r.id===n.roleId);
+                    return `<span class="badge badge-navy" style="font-size:10px">${role?.title?.split(' ').slice(0,3).join(' ')}</span>`;
+                  }).join('')}
+                </div>
+              </div>`:''}
+            <!-- Goal progress -->
+            <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px">
+              <span style="color:var(--dc-muted)">Dev Goals</span>
+              <span style="font-weight:700;color:var(--dc-navy)">${doneGoals}/${goals.length} done</span>
+            </div>
+            ${progressBar(goals.length>0?Math.round((doneGoals/goals.length)*100):0,'#16A34A')}
+          </div>
+        </div>`;
+      }).join('')}
+      ${emps.length===0?`<div style="grid-column:1/-1;text-align:center;padding:40px;color:var(--dc-muted)">No employees in this category.</div>`:''}
+    </div>
+  </div>`;
+}
+
+function setTalentFilter(f) {
+  const tab = { ...STATE.activeTab, talentPool: f };
+  setState({ activeTab: tab });
+}
+
+// ═══════════════════════════════════════════════════════════
+// VIEW: MY DEVELOPMENT PLAN
+// ═══════════════════════════════════════════════════════════
+function renderDevelopment() {
+  const uid = STATE.currentUser;
+  const u   = USERS[uid];
+  const goals = STATE.goals[uid] || [];
+  const noms  = getNominationsForEmp(uid);
+  const prog  = STATE.lmsProgress[uid] || {};
+  const recs  = getRecommendedPaths(uid);
+
+  // All unique gaps from nominations
+  const allGaps = [...new Set(noms.flatMap(n=>n.gaps.split(',').map(g=>g.trim())).filter(Boolean))];
+
+  // All paths with progress or recommendations
+  const allPaths = [...new Set([...recs.map(p=>p.id), ...Object.keys(prog)])].map(id=>LMS_PATHS.find(p=>p.id===id)).filter(Boolean);
+
+  const doneGoals = goals.filter(g=>g.status==='completed').length;
+  const inProgGoals = goals.filter(g=>g.status==='in-progress').length;
+
+  return `
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">My Development Plan</div>
+        <div class="page-subtitle">Personal growth roadmap and DigitalChalk LMS learning paths for ${u.full}</div>
+      </div>
+      <a href="https://www.digitalchalk.com" target="_blank" class="btn btn-lms">Open DigitalChalk LMS</a>
+    </div>
+
+    <!-- Succession context banner -->
+    ${noms.length>0?`
+    <div class="alert alert-info mb-16">
+      <div>
+        <strong>You are a succession nominee</strong> for ${noms.length} critical role${noms.length!==1?'s':''}.
+        ${noms.map(n=>{
+          const role=CRITICAL_ROLES.find(r=>r.id===n.roleId);
+          return `<strong>${role?.title}</strong> (${badgeReadiness(n.readiness)})`;
+        }).join(', ')}.
+        Your development plan includes targeted learning paths for identified skill gaps.
+      </div>
+    </div>`:''}
+
+    <!-- Stats -->
+    <div class="stat-grid stat-grid-3 mb-20">
+      <div class="stat-card">
+        <div class="sc-label">Development Goals</div>
+        <div class="sc-value">${goals.length}</div>
+        <div class="sc-sub">${doneGoals} completed · ${inProgGoals} in progress</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:${goals.length>0?Math.round((doneGoals/goals.length)*100):0}%;background:#16A34A"></div></div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">LMS Paths Active</div>
+        <div class="sc-value" style="color:var(--dc-orange)">${allPaths.length}</div>
+        <div class="sc-sub">${Object.values(prog).filter(v=>v===100).length} completed · ${Object.values(prog).filter(v=>v>0&&v<100).length} in progress</div>
+      </div>
+      <div class="stat-card">
+        <div class="sc-label">Avg LMS Completion</div>
+        <div class="sc-value" style="color:var(--dc-blue)">${Object.keys(prog).length>0?Math.round(Object.values(prog).reduce((a,b)=>a+b,0)/Object.keys(prog).length):0}%</div>
+        <div class="sc-sub">Across all enrolled learning paths</div>
+        <div class="sc-bar"><div class="sc-bar-fill" style="width:${Object.keys(prog).length>0?Math.round(Object.values(prog).reduce((a,b)=>a+b,0)/Object.keys(prog).length):0}%;background:var(--dc-orange)"></div></div>
+      </div>
+    </div>
+
+    <div class="main-aside">
+      <!-- Left: Goals + LMS Paths -->
+      <div>
+        <!-- Development Goals -->
+        <div class="card mb-20">
+          <div class="card-header">
+            <div class="card-title">Development Goals</div>
+            <button class="btn btn-sm btn-outline" onclick="openAddGoal()">+ Add Goal</button>
+          </div>
+          <div class="card-body" style="padding:0">
+            ${goals.length===0
+              ? `<div class="empty-state"><p>No goals yet. Add a development goal to get started.</p></div>`
+              : goals.map((g,i)=>{
+                  const lmsPath = g.lmsId ? LMS_PATHS.find(p=>p.id===g.lmsId) : null;
+                  const lmsPct  = g.lmsId ? (prog[g.lmsId]||0) : null;
+                  return `<div style="padding:14px 16px;border-bottom:1px solid var(--dc-border-lt)">
+                    <div style="display:flex;align-items:flex-start;gap:10px">
+                      <div style="flex:1">
+                        <div style="font-weight:700;font-size:13px;margin-bottom:4px">${g.title}</div>
+                        <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+                          ${goalStatusBadge(g.status)}
+                          <span style="font-size:11px;color:var(--dc-muted)">Target: ${g.targetDate}</span>
+                          ${lmsPath?`<span class="lms-pill" style="cursor:pointer" onclick="window.open('${lmsPath.url}','_blank')">${lmsPath.title}</span>`:''}
+                        </div>
+                        ${lmsPct!==null?`<div style="margin-top:8px;display:flex;align-items:center;gap:8px">
+                          ${progressBar(lmsPct,'#F5821F')}
+                          <span style="font-size:11px;font-weight:700;color:var(--dc-orange-dk)">${lmsPct}%</span>
+                        </div>`:''}
+                      </div>
+                      <div style="display:flex;flex-direction:column;gap:4px">
+                        <select style="font-size:11px;padding:3px 6px;border:1px solid var(--dc-border);border-radius:4px;cursor:pointer;background:#fff" onchange="updateGoalStatus('${uid}',${i},this.value)">
+                          ${['pending','in-progress','completed'].map(s=>`<option value="${s}" ${g.status===s?'selected':''}>${s==='in-progress'?'In Progress':s.charAt(0).toUpperCase()+s.slice(1)}</option>`).join('')}
+                        </select>
+                        <button style="font-size:11px;padding:3px 6px;border:1px solid var(--dc-red-lt);border-radius:4px;background:var(--dc-red-lt);color:var(--dc-red);cursor:pointer;font-weight:700" onclick="removeGoal('${uid}',${i})">Remove</button>
+                      </div>
+                    </div>
+                  </div>`;
+                }).join('')
+            }
+          </div>
+        </div>
+
+        <!-- LMS Learning Paths -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">🎓 DigitalChalk Learning Paths</div>
+            <a href="https://www.digitalchalk.com" target="_blank" class="btn btn-sm btn-lms">Open LMS</a>
+          </div>
+          <div class="card-body">
+            ${allPaths.length===0
+              ? `<div class="empty-state"><p>No learning paths assigned yet. Browse the LMS to enroll.</p></div>`
+              : `<div class="lms-grid">${allPaths.map(lp=>{
+                  const pct=prog[lp.id]||0;
+                  const statusLabel=pct===100?'Completed':pct>0?'In Progress':'Not Started';
+                  const statusCls=pct===100?'badge-green':pct>0?'badge-yellow':'badge-gray';
+                  return `<div class="lms-card">
+                    <div class="lms-card-header">
+                      <div class="lms-card-title">${lp.title}</div>
+                      <span class="badge ${statusCls}">${statusLabel}</span>
+                    </div>
+                    <div class="lms-card-meta">
+                      <span>📚 ${lp.courses} courses</span>
+                      <span>⏱ ${lp.duration}</span>
+                      <span class="badge badge-purple" style="font-size:10px">${lp.level}</span>
+                    </div>
+                    <div class="lms-card-desc">${lp.desc}</div>
+                    <div>
+                      <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px">
+                        <span style="color:var(--dc-muted)">Progress</span>
+                        <span style="font-weight:700;color:var(--dc-orange-dk)">${pct}%</span>
+                      </div>
+                      ${progressBar(pct,'#F5821F')}
+                    </div>
+                    <div class="lms-card-footer">
+                      <div style="display:flex;gap:4px;flex-wrap:wrap">${lp.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+                      <a href="${lp.url}" target="_blank" class="btn btn-sm btn-lms">
+                        ${pct===0?'Start':'Continue'}
+                      </a>
+                    </div>
+                  </div>`;
+                }).join('')}</div>`
+            }
+            <!-- All Paths browser -->
+            <div style="margin-top:20px">
+              <div class="section-heading">Browse All DigitalChalk Learning Paths</div>
+              <div class="lms-grid">
+                ${LMS_PATHS.filter(lp=>!allPaths.find(p=>p.id===lp.id)).map(lp=>`
+                  <div class="lms-card" style="opacity:.8">
+                    <div class="lms-card-header">
+                      <div class="lms-card-title">${lp.title}</div>
+                      <span class="badge badge-gray">Not Enrolled</span>
+                    </div>
+                    <div class="lms-card-meta">
+                      <span>📚 ${lp.courses} courses</span>
+                      <span>⏱ ${lp.duration}</span>
+                    </div>
+                    <div class="lms-card-desc">${lp.desc}</div>
+                    <div class="lms-card-footer">
+                      <div style="display:flex;gap:4px;flex-wrap:wrap">${lp.tags.map(t=>`<span class="tag">${t}</span>`).join('')}</div>
+                      <a href="${lp.url}" target="_blank" class="btn btn-sm btn-lms">Enroll</a>
+                    </div>
+                  </div>`).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right sidebar: Gaps + Recommended -->
+      <div>
+        ${allGaps.length>0?`
+        <div class="card mb-16">
+          <div class="card-header"><div class="card-title">Identified Skill Gaps</div></div>
+          <div class="card-body">
+            <p style="font-size:12px;color:var(--dc-muted);margin-bottom:12px">From your succession nominations. DigitalChalk learning paths are mapped to close these gaps.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:6px">
+              ${allGaps.map(g=>`<span class="badge badge-yellow">${g}</span>`).join('')}
+            </div>
+          </div>
+        </div>`:''}
+        <div class="card mb-16">
+          <div class="card-header"><div class="card-title">🎓 Recommended for You</div></div>
+          <div class="card-body" style="padding:0">
+            ${recs.length===0
+              ? `<div class="empty-state"><p>Complete a self-assessment to get personalized recommendations.</p></div>`
+              : recs.map(lp=>{
+                  const pct=prog[lp.id]||0;
+                  return `<div style="padding:12px 14px;border-bottom:1px solid var(--dc-border-lt)">
+                    <div style="font-weight:700;font-size:13px;margin-bottom:4px">${lp.title}</div>
+                    <div style="font-size:11px;color:var(--dc-muted);margin-bottom:6px">${lp.skillArea} · ${lp.courses} courses · ${lp.duration}</div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px">
+                      ${progressBar(pct,'#F5821F')}
+                      <span style="font-size:11px;font-weight:700;color:var(--dc-orange-dk);white-space:nowrap">${pct}%</span>
+                    </div>
+                    <a href="${lp.url}" target="_blank" class="btn btn-sm btn-lms" style="width:100%;justify-content:center">${pct===0?'Start Path':'Continue Path'}</a>
+                  </div>`;
+                }).join('')
+            }
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">Succession Roles</div></div>
+          <div class="card-body">
+            ${noms.length===0
+              ? `<p style="font-size:13px;color:var(--dc-muted)">You are not currently nominated for any succession role.</p>`
+              : noms.map(n=>{
+                  const role=CRITICAL_ROLES.find(r=>r.id===n.roleId);
+                  return `<div style="padding:10px;background:var(--dc-light);border-radius:var(--r);margin-bottom:8px">
+                    <div style="font-weight:700;font-size:13px;color:var(--dc-navy)">${role?.title}</div>
+                    <div style="font-size:11px;color:var(--dc-muted);margin-bottom:6px">${role?.dept}</div>
+                    ${badgeReadiness(n.readiness)}
+                    ${n.gaps?`<div style="margin-top:8px;font-size:12px;color:var(--dc-mid)"><strong>Gaps:</strong> ${n.gaps}</div>`:''}
+                  </div>`;
+                }).join('')
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function openAddGoal() {
+  const pathOptions = LMS_PATHS.map(lp=>`<option value="${lp.id}">${lp.title}</option>`).join('');
+  openModal('Add Development Goal',`
+    <div class="form-group">
+      <label class="form-label">Goal Title</label>
+      <input class="form-control" id="goal_title" placeholder="e.g. Complete Leadership Excellence Program…">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Target Date</label>
+      <input type="date" class="form-control" id="goal_date" value="${new Date(Date.now()+90*86400000).toISOString().slice(0,10)}">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Linked DigitalChalk Learning Path (optional)</label>
+      <select class="form-control" id="goal_lms">
+        <option value="">— None —</option>
+        ${pathOptions}
+      </select>
+    </div>
+  `,`<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+     <button class="btn btn-primary" onclick="saveGoal()">Add Goal</button>`);
+}
+
+function saveGoal() {
+  const title  = document.getElementById('goal_title').value.trim();
+  const date   = document.getElementById('goal_date').value;
+  const lmsId  = document.getElementById('goal_lms').value || null;
+  if (!title) { alert('Please enter a goal title.'); return; }
+  const uid = STATE.currentUser;
+  const newGoals = { ...STATE.goals };
+  newGoals[uid] = [...(newGoals[uid]||[]), { id:`g${Date.now()}`, title, targetDate:date, status:'pending', lmsId }];
+  setState({ goals: newGoals });
+  closeModal();
+}
+
+function updateGoalStatus(uid, idx, status) {
+  const newGoals = { ...STATE.goals };
+  newGoals[uid] = newGoals[uid].map((g,i)=>i===idx?{...g,status}:g);
+  setState({ goals: newGoals });
+}
+
+function removeGoal(uid, idx) {
+  if (!confirm('Remove this goal?')) return;
+  const newGoals = { ...STATE.goals };
+  newGoals[uid] = newGoals[uid].filter((_,i)=>i!==idx);
+  setState({ goals: newGoals });
+}
+
+// ═══════════════════════════════════════════════════════════
+// VIEW: MY PROFILE
+// ═══════════════════════════════════════════════════════════
+function renderProfile() {
+  const uid  = STATE.currentUser;
+  const u    = USERS[uid];
+  const r    = STATE.ratings[uid]||{perf:2,pot:2};
+  const label= getNineBoxLabel(r.perf,r.pot);
+  const noms = getNominationsForEmp(uid);
+  const scores = STATE.compScores[uid]||{};
+  const compList = COMPETENCIES[u.role]||COMPETENCIES.employee;
+  const goals = STATE.goals[uid]||[];
+  const prog  = STATE.lmsProgress[uid]||{};
+
+  return `
+  <div class="page">
+    <div class="page-header">
+      <div>
+        <div class="page-title">My Profile</div>
+        <div class="page-subtitle">Self-assessment, competencies, and career development snapshot</div>
+      </div>
+      <button class="btn btn-outline" onclick="openSelfAssessment()">✏️ Update Self-Assessment</button>
+    </div>
+
+    <!-- Profile Header -->
+    <div class="emp-header mb-20">
+      <div class="emp-avatar-lg" style="background:${u.color}">${initials(u.full)}</div>
+      <div class="emp-info" style="flex:1">
+        <h2>${u.full}</h2>
+        <p>${u.title} · ${u.dept}</p>
+        <p style="opacity:.7;font-size:12px">${u.email}</p>
+        <div class="emp-badges">
+          <span class="badge badge-orange">9-Box: ${label}</span>
+          <span class="badge badge-navy">Performance ${r.perf}/3</span>
+          <span class="badge badge-purple">Potential ${r.pot}/3</span>
+          ${noms.length>0?`<span class="badge badge-green">${noms.length} Succession Role${noms.length!==1?'s':''}</span>`:''}
+        </div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <!-- Competencies -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Competency Assessment</div>
+          <button class="btn btn-sm btn-ghost" onclick="openSelfAssessment()">Edit</button>
+        </div>
+        <div class="card-body">
+          <div class="competency-list">
+            ${compList.map(comp=>{
+              const score = scores[comp]||3;
+              const pct = Math.round((score/5)*100);
+              const color = score>=4?'#16A34A':score>=3?'#1A6FC4':'#DC2626';
+              return `<div class="competency-item">
+                <div class="ci-header">
+                  <span>${comp}</span>
+                  <span class="ci-score" style="color:${color}">${score}/5</span>
+                </div>
+                ${progressBar(pct,color)}
+              </div>`;
+            }).join('')}
+          </div>
+          <div style="margin-top:16px;padding:12px;background:var(--dc-light);border-radius:var(--r)">
+            <div style="font-size:12px;font-weight:700;color:var(--dc-navy);margin-bottom:4px">Overall Score</div>
+            <div style="font-size:22px;font-weight:800;color:var(--dc-blue)">${(Object.values(scores).reduce((a,b)=>a+b,0)/Math.max(Object.values(scores).length,1)).toFixed(1)}<span style="font-size:14px;color:var(--dc-muted)">/5.0</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Succession + Goals -->
+      <div style="display:flex;flex-direction:column;gap:16px">
+        ${noms.length>0?`
+        <div class="card">
+          <div class="card-header"><div class="card-title">Succession Nominations</div></div>
+          <div class="card-body" style="padding:0">
+            ${noms.map(n=>{
+              const role=CRITICAL_ROLES.find(r=>r.id===n.roleId);
+              const inc=USERS[role?.incumbentId];
+              return `<div style="padding:14px 16px;border-bottom:1px solid var(--dc-border-lt)">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px">
+                  <div style="font-weight:700;font-size:13px;color:var(--dc-navy)">${role?.title}</div>
+                  ${badgeReadiness(n.readiness)}
+                </div>
+                <div style="font-size:12px;color:var(--dc-muted);margin-bottom:4px">${role?.dept} · Incumbent: ${inc?.full}</div>
+                ${n.strengths?`<div style="font-size:12px;color:var(--dc-green);margin-bottom:2px">✓ ${n.strengths}</div>`:''}
+                ${n.gaps?`<div style="font-size:12px;color:var(--dc-yellow)">⚡ Gaps: ${n.gaps}</div>`:''}
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`:''}
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Development Goals</div>
+            <button class="btn btn-sm btn-outline" onclick="navigate('development')">View All</button>
+          </div>
+          <div class="card-body" style="padding:0">
+            ${goals.slice(0,4).map(g=>{
+              const lmsPath=g.lmsId?LMS_PATHS.find(p=>p.id===g.lmsId):null;
+              const pct=g.lmsId?(prog[g.lmsId]||0):null;
+              return `<div style="padding:12px 14px;border-bottom:1px solid var(--dc-border-lt);display:flex;gap:10px;align-items:flex-start">
+                <div style="margin-top:2px">${g.status==='completed'?'✅':g.status==='in-progress'?'🔄':'⭕'}</div>
+                <div style="flex:1">
+                  <div style="font-weight:600;font-size:13px">${g.title}</div>
+                  <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:4px">
+                    ${goalStatusBadge(g.status)}
+                    ${lmsPath?`<span class="lms-pill">${lmsPath.title.split(' ').slice(0,3).join(' ')}…</span>`:''}
+                  </div>
+                  ${pct!==null?`<div style="margin-top:6px;display:flex;gap:8px;align-items:center">${progressBar(pct,'#F5821F')}<span style="font-size:11px;color:var(--dc-orange-dk)">${pct}%</span></div>`:''}
+                </div>
+              </div>`;
+            }).join('')}
+            ${goals.length===0?`<div class="empty-state"><p style="padding:16px">No goals yet. <button class="btn btn-sm btn-outline" onclick="navigate('development')">Go to Development</button></p></div>`:''}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">Career Goals</div></div>
+          <div class="card-body">
+            <textarea class="form-control" id="careerGoalsTxt" rows="4" placeholder="Describe your career aspirations and long-term goals…" onblur="saveCareerGoals(this.value)">${STATE.careerGoals?.[uid]||''}</textarea>
+            <p style="font-size:11px;color:var(--dc-muted);margin-top:6px">Auto-saved when you click away.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+function saveCareerGoals(val) {
+  const cg = { ...(STATE.careerGoals||{}), [STATE.currentUser]: val };
+  setState({ careerGoals: cg });
+}
+
+function openSelfAssessment() {
+  const uid = STATE.currentUser;
+  const u   = USERS[uid];
+  const scores = STATE.compScores[uid]||{};
+  const compList = COMPETENCIES[u.role]||COMPETENCIES.employee;
+  openModal('Update Self-Assessment', `
+    <p style="font-size:13px;color:var(--dc-muted);margin-bottom:16px">Rate yourself on each competency from 1 (developing) to 5 (exceptional).</p>
+    ${compList.map(comp=>{
+      const score=scores[comp]||3;
+      return `<div class="form-group">
+        <label class="form-label">${comp}</label>
+        <select class="form-control" id="comp_${comp.replace(/\s+/g,'_')}">
+          ${[1,2,3,4,5].map(v=>`<option value="${v}" ${score===v?'selected':''}>${v} — ${['Developing','Foundational','Proficient','Advanced','Exceptional'][v-1]}</option>`).join('')}
+        </select>
+      </div>`;
+    }).join('')}
+  `,`<button class="btn btn-ghost" onclick="closeModal()">Cancel</button>
+     <button class="btn btn-primary" onclick="saveSelfAssessment()">Save Assessment</button>`);
+}
+
+function saveSelfAssessment() {
+  const uid = STATE.currentUser;
+  const u   = USERS[uid];
+  const compList = COMPETENCIES[u.role]||COMPETENCIES.employee;
+  const newScores = { ...(STATE.compScores||{}) };
+  newScores[uid] = {};
+  compList.forEach(comp => {
+    const el = document.getElementById(`comp_${comp.replace(/\s+/g,'_')}`);
+    if (el) newScores[uid][comp] = parseInt(el.value);
+  });
+  setState({ compScores: newScores });
+  closeModal();
+}
+
+// ═══════════════════════════════════════════════════════════
+// MAIN RENDER
+// ═══════════════════════════════════════════════════════════
+function render() {
+  renderNav();
+  const role = USERS[STATE.currentUser].role;
+  let html = '';
+
+  switch (STATE.view) {
+    case 'dashboard':
+      html = (role==='executive') ? renderDashboard() : renderNineBox();
+      break;
+    case 'ninebox':
+      html = renderNineBox(); break;
+    case 'critical':
+      html = renderCritical(); break;
+    case 'succession':
+      html = renderSuccession(); break;
+    case 'talentpool':
+      html = renderTalentPool(); break;
+    case 'development':
+      html = renderDevelopment(); break;
+    case 'profile':
+      html = renderProfile(); break;
+    default:
+      html = role==='executive' ? renderDashboard() : renderDevelopment();
+  }
+
+  document.getElementById('app').innerHTML = html;
+  // Scroll to top on view change
+  window.scrollTo(0,0);
+}
+
+// Boot
+render();
+
+
+</script>
+</body>
+</html>
